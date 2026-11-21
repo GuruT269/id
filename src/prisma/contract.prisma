@@ -1,0 +1,129 @@
+
+// use prisma-8
+
+enum AccountRole {
+  LEARNER
+  TEACHER
+  PARENT
+}
+
+enum RelationshipStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  REVOKED
+}
+
+enum ConsentStatus {
+  GRANTED
+  DENIED
+  REVOKED
+}
+
+model User {
+  id           Uuid        @id @onCreate(uuid())
+  email        String      @unique
+  passwordHash String
+  role         AccountRole
+  isActive     Boolean     @default(true)
+
+  learnerProfile LearnerProfile?
+  teacherProfile TeacherProfile?
+  parentProfile  ParentProfile?
+
+  createdConsents ConsentRecord[] @relation("ConsentRecordedBy")
+
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+
+  @@index([role, isActive])
+}
+
+model LearnerProfile {
+  id                  Uuid    @id @onCreate(uuid())
+  userId              Uuid    @unique
+  displayName         String
+  dateOfBirth         Date?
+  preferredTheme      String  @default("calm_pastel")
+  accessibilityConfig Jsonb?
+
+  user          User             @relation(fields: [userId], references: [id])
+  teacherLinks  TeacherLearner[]
+  parentLinks   ParentLearner[]
+  consents      ConsentRecord[]
+
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model TeacherProfile {
+  id          Uuid   @id @onCreate(uuid())
+  userId      Uuid   @unique
+  displayName String
+
+  user          User             @relation(fields: [userId], references: [id])
+  learnerLinks  TeacherLearner[]
+
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model ParentProfile {
+  id          Uuid   @id @onCreate(uuid())
+  userId      Uuid   @unique
+  displayName String
+
+  user         User            @relation(fields: [userId], references: [id])
+  learnerLinks ParentLearner[]
+
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model TeacherLearner {
+  id        Uuid             @id @onCreate(uuid())
+  teacherId Uuid
+  learnerId Uuid
+  status    RelationshipStatus @default(PENDING)
+
+  teacher TeacherProfile @relation(fields: [teacherId], references: [id])
+  learner LearnerProfile @relation(fields: [learnerId], references: [id])
+
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+
+  @@unique([teacherId, learnerId])
+  @@index([learnerId, status])
+}
+
+model ParentLearner {
+  id        Uuid             @id @onCreate(uuid())
+  parentId  Uuid
+  learnerId Uuid
+  status    RelationshipStatus @default(PENDING)
+
+  parent  ParentProfile  @relation(fields: [parentId], references: [id])
+  learner LearnerProfile @relation(fields: [learnerId], references: [id])
+
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+
+  @@unique([parentId, learnerId])
+  @@index([learnerId, status])
+}
+
+model ConsentRecord {
+  id                 Uuid         @id @onCreate(uuid())
+  learnerId          Uuid
+  recordedByUserId   Uuid
+  purpose            String
+  status             ConsentStatus
+  consentVersion     String
+  recordedAt         DateTime     @default(now()) @onCreate(now())
+  revokedAt          DateTime?
+
+  learner    LearnerProfile @relation(fields: [learnerId], references: [id])
+  recordedBy User           @relation("ConsentRecordedBy", fields: [recordedByUserId], references: [id])
+
+  @@index([learnerId, purpose])
+}
