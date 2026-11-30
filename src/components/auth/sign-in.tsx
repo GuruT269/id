@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Kite } from "@/components/mascots";
+import { Zip } from "@/components/mascots";
 
 type Role = "LEARNER" | "TEACHER" | "PARENT";
 
@@ -51,10 +51,10 @@ export function SignIn({ role }: { role: Role }) {
 
   const title = role === "LEARNER" ? "Welcome back to the sky" : role === "TEACHER" ? "Teacher desk" : "Family desk";
   return (
-    <main id="main" className="ks-sky">
-      <div className="ks-stars" aria-hidden="true" />
+    <main id="main" className={role === "LEARNER" ? "pocket" : "ks-sky"}>
+      <div className={role === "LEARNER" ? "pocket-layer near" : "ks-stars"} aria-hidden="true" />
       <form className="ks-auth ks-panel" action={onSubmit}>
-        <Link href="/" className="ks-brand"><Kite className="h-12 w-14" /><strong>SAMANVAYA</strong></Link>
+        <Link href="/" className="ks-brand">{role === "LEARNER" ? <Zip className="h-16 w-16" /> : <Zip className="h-12 w-14" rocket="mint" />}<strong>SAMANVAYA</strong></Link>
         <h1 className="ks-display" style={{ fontSize: "3rem", margin: "12px 0" }}>{title}</h1>
         <p className="ks-note">{role === "LEARNER" ? "Use the account your teacher created, or set one up if your school allows it." : role === "TEACHER" ? "Teacher registration needs the invitation code from an administrator." : "Create an account, then accept the learner link your teacher sends."}</p>
         {mode === "up" && (

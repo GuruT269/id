@@ -22,13 +22,13 @@ export async function GET() {
   const records = await rows(db.sql.public.ConsentRecord.select('id', 'learnerId', 'purpose', 'status', 'recordedAt').where(({ learnerId }, { eq }) => eq(learnerId, auth.learnerId)).build()).catch(() => []);
   const consent = cameraAllowed(records.map((row) => ({ purpose: String(row.purpose), status: String(row.status), recordedAt: String(row.recordedAt) })));
   const enabled = process.env.CV_ENABLED === 'true';
-  const model = process.env.CV_MODEL_BASE_URL || '';
   return NextResponse.json({
     cameraConsent: consent,
-    liveRecognition: enabled && consent && Boolean(model),
-    warning: !enabled || !model
-      ? 'Live gesture and pose recognition is off until CV_ENABLED and CV_MODEL_BASE_URL are configured. No video is stored or sent.'
-      : consent ? null : 'Camera use needs a recorded parent consent. Manual choices still work.',
+    liveRecognition: enabled && consent,
+    models: process.env.CV_MODEL_BASE_URL || '/models',
+    warning: !enabled
+      ? 'Live pose and hand recognition is off until CV_ENABLED is true. Buttons still work. No video is stored or sent.'
+      : consent ? null : 'Camera use needs a recorded parent consent. Buttons still work. No video is stored or sent.',
   });
 }
 

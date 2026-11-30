@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.github
+mobile/build
+mobile/.dart_tool
+coverage
+*.md
+!README.md
+.env
+.env.*
+!.env.example
+npm-debug.log
+terminals

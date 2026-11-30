@@ -3,16 +3,35 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { Companion } from "@/components/mascots";
+import { Buddy, PlanetFace } from "@/components/mascots";
 import { worlds, wellbeingWorld } from "@/lib/worlds";
 import { experienceProfiles, type AgeBand } from "@/lib/experience";
 import { getActivity } from "@/lib/activities";
 import { t, type Locale } from "@/lib/i18n";
+import { playCue } from "@/components/learner/sounds";
+
+const glyphs: Record<string, [string, string]> = {
+  echo: ["#b388ff", "💬"],
+  archive: ["#ffe66d", "🔮"],
+  orbit: ["#80ed99", "🧪"],
+  borough: ["#ffb703", "🏠"],
+  pigment: ["#ff8fab", "🎨"],
+  firefly: ["#ffd166", "👋"],
+  circuit: ["#8ecae6", "🤖"],
+  tide: ["#90e0ef", "🌊"],
+};
 
 type Profile = {
   displayName?: string;
   experience?: AgeBand;
-  preferences?: { favoriteCharacter?: string; language?: Locale; onboardingComplete?: boolean; interests?: string; goals?: string; wellbeingEnabled?: boolean };
+  preferences?: {
+    language?: Locale;
+    onboardingComplete?: boolean;
+    soundEnabled?: boolean;
+    rocket?: "mango" | "grape" | "mint";
+    buddy?: "zip" | "peb" | "nib";
+    wellbeingEnabled?: boolean;
+  };
 };
 
 export function SkyHome() {
@@ -35,59 +54,54 @@ export function SkyHome() {
       setSessions(sessionData.sessions ?? []);
       setAssignments(assignmentData.assignments ?? []);
       setStars(Number(rewards.totalStars ?? 0));
-    }).catch(() => setError("The sky could not load your saved learning yet."));
+    }).catch(() => setError("The launch pad could not load saved practice yet."));
   }, []);
 
   const band = (profile.experience ?? "adventure") as AgeBand;
   const presentation = experienceProfiles[band];
   const locale: Locale = profile.preferences?.language === "kn" ? "kn" : "en";
-  const resume = sessions.find((session) => session.completed !== true) ?? sessions[0];
+  const sound = profile.preferences?.soundEnabled !== false;
+  const buddy = profile.preferences?.buddy ?? (band === "independent" ? "nib" : band === "creative" ? "peb" : "zip");
+  const rocket = profile.preferences?.rocket ?? "mango";
+  const resume = sessions.find((session) => session.completed !== true);
   const openAssignments = assignments.filter((item) => ["ASSIGNED", "STARTED", "IN_PROGRESS"].includes(String(item.status)));
+  const today = openAssignments[0];
 
   return (
     <section>
-      <div className="ks-orbit">
+      <div className="pocket-top">
+        <p className="planet-name" style={{ fontSize: "1.4rem" }}>{profile.displayName || t(locale, "home")}</p>
+        <span className="galaxy" aria-label={`${stars} stars`}>
+          {Array.from({ length: Math.min(12, Math.max(stars, 1)) }, (_, index) => <i key={index} style={{ opacity: index < stars ? 1 : 0.25 }} />)}
+        </span>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center", gap: 8 }}>
         <div>
-          <p className="ks-kicker">{presentation.name} · {t(locale, "home")}</p>
-          <h1 className="ks-display" style={{ fontSize: "clamp(3rem, 7vw, 5.5rem)", margin: "8px 0" }}>
-            {profile.displayName ? `${profile.displayName}, the sky is open.` : "The sky is open."}
-          </h1>
-          <p>{presentation.prompt}. {presentation.description}</p>
-          <div className="ks-row" style={{ marginTop: 12 }}>
-            <span className="ks-chip">{stars} stars</span>
-            {resume && <Link className="ks-button" href={`/learner/activities/${String(resume.activityKey)}`}>{t(locale, "resume")}</Link>}
-          </div>
-          {error && <p className="ks-error" role="alert">{error}</p>}
+          <p>{presentation.prompt}</p>
+          {today && (
+            <Link className="sticker" href={`/learner/activities/${String(today.activityKey)}`} onClick={() => playCue("tap", sound)}>
+              {getActivity(String(today.activityKey))?.title ?? t(locale, "today")}
+            </Link>
+          )}
+          {resume && !today && <Link className="sticker" href={`/learner/activities/${String(resume.activityKey)}`}>{t(locale, "resume")}</Link>}
         </div>
-        <motion.div animate={reduce ? undefined : { y: [0, -12, 0] }} transition={{ duration: 7, repeat: Infinity }}>
-          <Companion name={band === "independent" ? "bram" : band === "early" ? "kite" : "mira"} className="ks-mascot" />
+        <motion.div animate={reduce ? undefined : { y: [0, -12, 0] }} transition={{ duration: 3.2, repeat: Infinity }}>
+          <Buddy name={buddy} rocket={rocket} className="buddy-float" />
         </motion.div>
       </div>
-      {!profile.preferences?.onboardingComplete && profile.displayName && <Onboarding name={profile.displayName} />}
-      <h2 className="ks-display">{t(locale, "today")}</h2>
-      <div className="ks-log">
-        {openAssignments.length === 0 && <p>No assigned activity is waiting. You can still visit a world.</p>}
-        {openAssignments.map((item) => (
-          <article key={String(item.id)}>
-            <span className="ks-index">Now</span>
-            <div><strong>{getActivity(String(item.activityKey))?.title ?? String(item.activityKey)}</strong><p>{String(item.objective)}</p></div>
-            <Link href={`/learner/activities/${String(item.activityKey)}`}>Open</Link>
-          </article>
-        ))}
-      </div>
-      <div className="ks-worlds">
-        {worlds.map((world, index) => (
-          <motion.div key={world.slug} initial={false} animate={reduce ? undefined : { y: [10, 0] }} transition={{ delay: index * 0.04, duration: 0.45 }}>
-            <Link className="ks-world" data-world={world.id} href={`/learner/world/${world.slug}`}>
-              <span className="ks-kicker">{locale === "kn" ? world.kannada : world.domain}</span>
-              <strong>{world.title}</strong>
-            </Link>
-          </motion.div>
+      {error && <p role="alert">{error}</p>}
+      {profile.displayName && profile.preferences?.onboardingComplete !== true && <LaunchPad name={profile.displayName} sound={sound} />}
+      <div className="planet-rail" aria-label={t(locale, "worlds")}>
+        {worlds.map((world) => (
+          <Link key={world.slug} className="planet-door" href={`/learner/world/${world.slug}`} onClick={() => playCue("tap", sound)}>
+            <PlanetFace tint={glyphs[world.id][0]} glyph={glyphs[world.id][1]} />
+            <span className="planet-name">{locale === "kn" ? world.kannada : world.title}</span>
+          </Link>
         ))}
         {profile.preferences?.wellbeingEnabled !== false && (
-          <Link className="ks-world" data-world="tide" href="/learner/wellbeing">
-            <span className="ks-kicker">{wellbeingWorld.domain}</span>
-            <strong>{wellbeingWorld.title}</strong>
+          <Link className="planet-door" href="/learner/wellbeing" onClick={() => playCue("tap", sound)}>
+            <PlanetFace tint={glyphs.tide[0]} glyph={glyphs.tide[1]} />
+            <span className="planet-name">{locale === "kn" ? wellbeingWorld.kannada : wellbeingWorld.title}</span>
           </Link>
         )}
       </div>
@@ -95,68 +109,65 @@ export function SkyHome() {
   );
 }
 
-function Onboarding({ name }: { name: string }) {
+function LaunchPad({ name, sound }: { name: string; sound: boolean }) {
+  const [rocket, setRocket] = useState<"mango" | "grape" | "mint">("mango");
+  const [buddy, setBuddy] = useState<"zip" | "peb" | "nib">("zip");
+  const [language, setLanguage] = useState<"en" | "kn">("en");
+  const [band, setBand] = useState("adventure");
+  const [displayName, setDisplayName] = useState(name);
   const [message, setMessage] = useState("");
-  async function save(formData: FormData) {
-    const accessibilityConfig = {
-      ageBand: String(formData.get("ageBand")),
-      preferences: {
-        language: String(formData.get("language")),
-        highContrast: formData.get("highContrast") === "on",
-        reducedMotion: formData.get("reducedMotion") === "on",
-        sensoryFriendly: formData.get("sensoryFriendly") === "on",
-        textSize: String(formData.get("textSize")),
-        tts: formData.get("tts") === "on",
-        speechInput: formData.get("speechInput") === "on",
-        interests: String(formData.get("interests") || ""),
-        goals: String(formData.get("goals") || ""),
-        onboardingComplete: true,
-        wellbeingEnabled: true,
-      },
-    };
+
+  async function launch() {
+    playCue("launch", sound);
     const response = await fetch("/api/learner/profile", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ displayName: String(formData.get("displayName") || name), accessibilityConfig }),
+      body: JSON.stringify({
+        displayName,
+        accessibilityConfig: {
+          ageBand: band,
+          preferences: { rocket, buddy, language, onboardingComplete: true, soundEnabled: sound, wellbeingEnabled: true },
+        },
+      }),
     });
     if (!response.ok) {
-      setMessage("Those preferences could not be saved.");
+      setMessage("Launch could not be saved.");
       return;
     }
     window.dispatchEvent(new Event("learner-experience-updated"));
     window.location.reload();
   }
+
   return (
-    <form className="ks-panel" action={save} style={{ margin: "18px 0" }}>
-      <h2 className="ks-display">A short hello</h2>
-      <p>Presentation choices change how the sky looks. They are not a measure of ability.</p>
-      <label className="ks-field">Name<input name="displayName" defaultValue={name} required /></label>
-      <label className="ks-field">Presentation
-        <select name="ageBand" defaultValue="adventure">
-          <option value="early">Early Discovery</option>
-          <option value="adventure">Adventure Explorer</option>
-          <option value="creative">Creative Explorer</option>
-          <option value="independent">Independent Explorer</option>
-        </select>
-      </label>
-      <label className="ks-field">Language
-        <select name="language" defaultValue="en"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select>
-      </label>
-      <label className="ks-field">Text size
-        <select name="textSize" defaultValue="standard"><option value="standard">Standard</option><option value="large">Large</option><option value="largest">Largest</option></select>
-      </label>
-      <label className="ks-field">Interests<input name="interests" /></label>
-      <label className="ks-field">A goal you care about<input name="goals" /></label>
-      <div className="ks-row">
-        <label><input type="checkbox" name="highContrast" /> High contrast</label>
-        <label><input type="checkbox" name="reducedMotion" /> Less motion</label>
-        <label><input type="checkbox" name="sensoryFriendly" /> Sensory-friendly</label>
-        <label><input type="checkbox" name="tts" /> Spoken instructions</label>
-        <label><input type="checkbox" name="speechInput" /> Speech input</label>
+    <div className="launch-card" style={{ marginTop: 12 }}>
+      <h2 className="planet-name">Pick a rocket</h2>
+      <div className="launch-grid">
+        {(["mango", "grape", "mint"] as const).map((color) => (
+          <button key={color} type="button" className="launch-pick" aria-pressed={rocket === color} onClick={() => { setRocket(color); playCue("tap", sound); }}>
+            <Buddy name="zip" rocket={color} className="buddy-float" />
+          </button>
+        ))}
       </div>
-      <p>By continuing you agree that practice responses are saved for you and your teacher. Camera and AI stay off until a parent records those consents.</p>
-      {message && <p className="ks-error">{message}</p>}
-      <button className="ks-button">Save and fly</button>
-    </form>
+      <h2 className="planet-name">Pick a buddy</h2>
+      <div className="launch-grid">
+        {(["zip", "peb", "nib"] as const).map((nameKey) => (
+          <button key={nameKey} type="button" className="launch-pick" aria-pressed={buddy === nameKey} onClick={() => { setBuddy(nameKey); playCue("tap", sound); }}>
+            <Buddy name={nameKey} rocket={rocket} className="buddy-float" />
+          </button>
+        ))}
+      </div>
+      <div className="launch-grid">
+        {[["early", "Tiny"], ["adventure", "Zippy"], ["creative", "Maker"], ["independent", "Pilot"]].map(([value, label]) => (
+          <button key={value} type="button" className="sticker" aria-pressed={band === value} onClick={() => setBand(value)}>{label}</button>
+        ))}
+      </div>
+      <div className="ks-row" style={{ marginTop: 10 }}>
+        <button type="button" className="sticker" aria-pressed={language === "en"} onClick={() => setLanguage("en")}>English</button>
+        <button type="button" className="sticker" aria-pressed={language === "kn"} onClick={() => setLanguage("kn")}>ಕನ್ನಡ</button>
+      </div>
+      <label className="ks-field">Name<input value={displayName} onChange={(event) => setDisplayName(event.target.value)} /></label>
+      {message && <p role="alert">{message}</p>}
+      <button className="sticker" type="button" onClick={() => void launch()}>Launch</button>
+    </div>
   );
 }

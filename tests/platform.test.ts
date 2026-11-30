@@ -11,6 +11,8 @@ import { audienceAllowed, lexicalScore } from '../src/lib/rag/text';
 import { simplePdf } from '../src/lib/reports/pdf';
 import { rateLimit } from '../src/lib/security/rate-limit';
 import { worlds } from '../src/lib/worlds';
+import { getActivity } from '../src/lib/activities';
+import { kannadaCoverage, presentActivity } from '../src/lib/activity-copy';
 
 test('login rejects a short email', () => {
   assert.equal(loginSchema.safeParse({ email: 'nope', password: 'secret' }).success, false);
@@ -82,6 +84,15 @@ test('citations and lexical relevance', () => {
 
 test('kannada messages cover the english keys', () => {
   for (const key of messageKeys) assert.ok(t('kn', key).length > 0);
+});
+
+test('kannada picture match keeps the answer inside the choices', () => {
+  const activity = getActivity('picture-match');
+  if (!activity) throw new Error('missing activity');
+  const shown = presentActivity(activity, 'kn');
+  assert.equal(shown.items[0]?.answer, 'ಸೇಬು');
+  assert.ok(shown.items[0]?.options.includes('ಸೇಬು'));
+  assert.ok(kannadaCoverage(['picture-match', 'counting', 'missing']) >= 2);
 });
 
 test('worlds are distinct', () => {

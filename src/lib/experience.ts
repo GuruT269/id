@@ -13,6 +13,8 @@ export type LearnerPreferences = {
   tts: boolean;
   speechInput: boolean;
   theme: 'kindred-night' | 'kindred-dawn';
+  rocket: 'mango' | 'grape' | 'mint';
+  buddy: 'zip' | 'peb' | 'nib';
   interests: string;
   goals: string;
   onboardingComplete: boolean;
@@ -31,6 +33,8 @@ export const defaultPreferences: LearnerPreferences = {
   tts: false,
   speechInput: false,
   theme: 'kindred-night',
+  rocket: 'mango',
+  buddy: 'zip',
   interests: '',
   goals: '',
   onboardingComplete: false,
@@ -102,6 +106,8 @@ export function resolvePreferences(config: unknown): LearnerPreferences {
     tts: typeof nested.tts === 'boolean' ? nested.tts : defaultPreferences.tts,
     speechInput: typeof nested.speechInput === 'boolean' ? nested.speechInput : defaultPreferences.speechInput,
     theme: nested.theme === 'kindred-dawn' ? 'kindred-dawn' : 'kindred-night',
+    rocket: nested.rocket === 'grape' || nested.rocket === 'mint' ? nested.rocket : 'mango',
+    buddy: nested.buddy === 'peb' || nested.buddy === 'nib' ? nested.buddy : 'zip',
     interests: typeof nested.interests === 'string' ? nested.interests : '',
     goals: typeof nested.goals === 'string' ? nested.goals : '',
     onboardingComplete: nested.onboardingComplete === true,

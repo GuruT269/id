@@ -4,10 +4,25 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { ActivityDefinition } from "@/lib/activities";
 import { assistanceCategories, assistanceLevelFor, clockMs, elapsedSeconds, fullSpec, type AssistanceCategory } from "@/lib/activity-spec";
+import { presentActivity } from "@/lib/activity-copy";
+import { Celebration } from "@/components/learner/celebration";
+import { playCue } from "@/components/learner/sounds";
+import { VisionAssist } from "@/components/learner/vision-studio";
 
 type Phase = "play" | "done";
 
 export function ActivityPlayer({ activity }: { activity: ActivityDefinition }) {
+  const [locale, setLocale] = useState<"en" | "kn">("en");
+  const [sound, setSound] = useState(true);
+  useEffect(() => {
+    void fetch("/api/learner/profile").then(async (response) => {
+      if (!response.ok) return;
+      const data = await response.json();
+      setLocale(data.profile?.preferences?.language === "kn" ? "kn" : "en");
+      setSound(data.profile?.preferences?.soundEnabled !== false);
+    }).catch(() => undefined);
+  }, []);
+  const shown = presentActivity(activity, locale);
   const spec = fullSpec(activity);
   const [index, setIndex] = useState(0);
   const [correct, setCorrect] = useState(0);
@@ -21,6 +36,7 @@ export function ActivityPlayer({ activity }: { activity: ActivityDefinition }) {
   const [order, setOrder] = useState<string[]>([]);
   const [budget, setBudget] = useState(50);
   const [picked, setPicked] = useState<string[]>([]);
+  const [highlight, setHighlight] = useState(0);
   const startedRef = useRef(0);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -44,7 +60,7 @@ export function ActivityPlayer({ activity }: { activity: ActivityDefinition }) {
     }).catch(() => setMessage("This try could not be saved yet."));
   }, [activity]);
 
-  const item = activity.items[index];
+  const item = shown.items[index];
   const interaction = activity.experience ?? "choice";
 
   function speak(text: string) {
@@ -55,6 +71,8 @@ export function ActivityPlayer({ activity }: { activity: ActivityDefinition }) {
 
   async function finish(nextCorrect: number, nextAttempts: number, nextResponses: string[]) {
     setPhase("done");
+    playCue("yes", sound);
+    playCue("launch", sound);
     const total = activity.items.length || activity.totalItems || 1;
     const payload = {
       completed: true,
@@ -101,17 +119,18 @@ export function ActivityPlayer({ activity }: { activity: ActivityDefinition }) {
 
   return (
     <section className="ks-play">
-      <p className="ks-kicker">{activity.category}</p>
-      <h1 className="ks-display" style={{ fontSize: "clamp(2.4rem, 5vw, 4rem)" }}>{activity.title}</h1>
-      <p>{activity.instructions}</p>
+      <p className="ks-kicker">{shown.category}</p>
+      <h1 className="ks-display" style={{ fontSize: "clamp(2.4rem, 5vw, 4rem)" }}>{shown.title}</h1>
+      <p>{shown.instructions}</p>
       <div className="ks-row">
-        <button className="ks-button ghost" type="button" onClick={() => { setHints(hints + 1); setMessage(activity.experience === "creative" ? "Any mark you make is enough." : "Look again at the picture or the first word."); }}>Hint</button>
-        <button className="ks-button ghost" type="button" onClick={() => speak(activity.instructions)}>Hear it</button>
+        <button className="ks-button ghost" type="button" onClick={() => { setHints(hints + 1); playCue("tap", sound); setMessage(activity.experience === "creative" ? "Any mark you make is enough." : "Look again at the picture or the first word."); }}>Hint</button>
+        <button className="ks-button ghost" type="button" onClick={() => speak(shown.instructions)}>Hear it</button>
         <Link className="ks-button ghost" href="/learner">Stop</Link>
       </div>
       {message && <p role="status">{message}</p>}
       {phase === "done" ? (
         <div className="ks-scene">
+          <Celebration muted={!sound} />
           <h2 className="ks-display">You finished this try.</h2>
           <p>{correct} matched responses out of {Math.max(activity.items.length, 1)}. Support recorded: {assistance.replaceAll("_", " ")}. A teacher reviews this before it is treated as a next step.</p>
           <Link className="ks-button" href="/learner">Back to the sky</Link>
@@ -163,9 +182,15 @@ export function ActivityPlayer({ activity }: { activity: ActivityDefinition }) {
           {item.visual && <p className="ks-display" style={{ fontSize: "2.4rem" }}>{item.visual}</p>}
           <h2>{item.prompt}</h2>
           <div className="ks-options">
-            {item.options.map((option) => (
-              <button key={option} className="ks-choice" type="button" onClick={() => choose(option)}>{option}</button>
+            {item.options.map((option, optionIndex) => (
+              <button key={option} className="ks-choice" type="button" aria-pressed={highlight === optionIndex} onClick={() => choose(option)}>{option}</button>
             ))}
+            <VisionAssist onAction={(action) => {
+              if (!item) return;
+              if (action === "hint") { setHints((value) => value + 1); setMessage(locale === "kn" ? "ಚಿತ್ರವನ್ನು ಮತ್ತೆ ನೋಡಿ." : "Look again at the picture."); return; }
+              if (action === "next") setHighlight((value) => (value + 1) % item.options.length);
+              if (action === "yes") choose(item.options[highlight] ?? item.options[0]);
+            }} />
           </div>
           {item.reveal && index > 0 && <p>{activity.items[index - 1]?.reveal}</p>}
         </div>

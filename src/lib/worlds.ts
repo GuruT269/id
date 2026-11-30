@@ -11,22 +11,22 @@ export type LearningWorld = {
 };
 
 export const worlds: LearningWorld[] = [
-  { slug: 'echo-constellation', id: 'echo', title: 'Echo Constellation', kannada: 'ಪ್ರತಿಧ್ವನಿ ನಕ್ಷತ್ರಪುಂಜ', domain: 'Language & Communication', summary: 'Words, pictures and short stories drift like sound made visible.', activityKeys: ['picture-match', 'vocabulary', 'alphabet', 'story-next'] },
-  { slug: 'moon-archive', id: 'archive', title: 'Moon Archive', kannada: 'ಚಂದ್ರ ದಾಖಲೆ', domain: 'Thinking & Memory', summary: 'Familiar pictures and patterns rest on slow silver moons.', activityKeys: ['memory-pairs', 'sequencing', 'pattern-builder'] },
-  { slug: 'orbit-laboratory', id: 'orbit', title: 'Orbit Laboratory', kannada: 'ಕಕ್ಷೆ ಪ್ರಯೋಗಶಾಲೆ', domain: 'Science & Discovery', summary: 'Count, mix colours and notice what changes.', activityKeys: ['counting', 'color-lab', 'shapes', 'nature-sort'] },
-  { slug: 'lantern-borough', id: 'borough', title: 'Lantern Borough', kannada: 'ಲ್ಯಾಂತರ್ ಪಟ್ಟಣ', domain: 'Everyday Independence', summary: 'A dusk town for routines, signs, shopping and getting ready.', activityKeys: ['daily-routine', 'object-identification', 'money-smart', 'travel-planner', 'workday-planner', 'handwash-sequence'] },
-  { slug: 'pigment-dock', id: 'pigment', title: 'Pigment Dock', kannada: 'ಬಣ್ಣ ರೇವು', domain: 'Creative Studio', summary: 'Paint, colour and rhythm share one floating studio.', activityKeys: ['creative-canvas', 'colors', 'rhythm-studio'] },
-  { slug: 'firefly-circle', id: 'firefly', title: 'Firefly Circle', kannada: 'ಮಿಂಚುಹುಳು ವೃತ್ತ', domain: 'Social Understanding', summary: 'Small scenes about greetings, company and kind replies.', activityKeys: ['greeting-circle', 'story-next'] },
-  { slug: 'kind-circuit', id: 'circuit', title: 'Kind Circuit', kannada: 'ಸದಯ ಸರ್ಕ್ಯೂಟ್', domain: 'Digital Discovery', summary: 'Shared screens, careful messages and knowing when to pause.', activityKeys: ['device-care'] },
+  { slug: 'echo-constellation', id: 'echo', title: 'Bubble Radio', kannada: 'ಬುಡುಬು ರೇಡಿಯೋ', domain: 'Language & Communication', summary: 'Words pop like bubbles. Tap a bubble to listen and choose.', activityKeys: ['picture-match', 'vocabulary', 'alphabet', 'story-next'] },
+  { slug: 'moon-archive', id: 'archive', title: 'Marble Memory', kannada: 'ಗೋಲಿ ನೆನಪು', domain: 'Thinking & Memory', summary: 'Roll a marble, find a match, and try the pattern again.', activityKeys: ['memory-pairs', 'sequencing', 'pattern-builder'] },
+  { slug: 'orbit-laboratory', id: 'orbit', title: 'Fizz Moon', kannada: 'ಬುಸುಗುಟ್ಟುವ ಚಂದ್ರ', domain: 'Science & Discovery', summary: 'Count, mix and notice what fizzes into something new.', activityKeys: ['counting', 'color-lab', 'shapes', 'nature-sort'] },
+  { slug: 'lantern-borough', id: 'borough', title: 'Pocket Town', kannada: 'ಜೇಬಿನ ಪಟ್ಟಣ', domain: 'Everyday Independence', summary: 'Shops, hands, routes and getting ready, one picture at a time.', activityKeys: ['daily-routine', 'object-identification', 'money-smart', 'travel-planner', 'workday-planner', 'handwash-sequence'] },
+  { slug: 'pigment-dock', id: 'pigment', title: 'Splatter Station', kannada: 'ಬಣ್ಣ ನಿಲ್ದಾಣ', domain: 'Creative Studio', summary: 'Paint, tap a rhythm and make a picture that is yours.', activityKeys: ['creative-canvas', 'colors', 'rhythm-studio'] },
+  { slug: 'firefly-circle', id: 'firefly', title: 'Hello Ring', kannada: 'ನಮಸ್ಕಾರ ಉಂಗುರ', domain: 'Social Understanding', summary: 'Greetings and kind replies on a ring of friends.', activityKeys: ['greeting-circle', 'story-next'] },
+  { slug: 'kind-circuit', id: 'circuit', title: 'Blink Bot', kannada: 'ಮಿನುಗು ರೋಬೋ', domain: 'Digital Discovery', summary: 'A friendly bot for careful choices on a shared screen.', activityKeys: ['device-care'] },
 ];
 
 export const wellbeingWorld: LearningWorld = {
   slug: 'quiet-harbor',
   id: 'tide',
-  title: 'Quiet Harbor',
-  kannada: 'ಶಾಂತ ಬಂದರು',
+  title: 'Soft Lagoon',
+  kannada: 'ಮೃದು ಸರೋವರ',
   domain: 'Wellbeing',
-  summary: 'Optional breathing, seated movement and rest. This is not therapy. Stop any time.',
+  summary: 'A slow lagoon for optional breathing and a seated stretch. Not therapy. Stop any time.',
   activityKeys: [],
 };
 

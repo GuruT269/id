@@ -61,13 +61,15 @@ export async function POST(request: Request) {
       );
     }
 
-    await createSession(parsed.data.id, parsed.data.role);
+    const sessionToken = await createSession(parsed.data.id, parsed.data.role);
     await safePlatform(() => writeAudit({ actorUserId: parsed.data.id, action: 'auth.login', entityType: 'User', entityId: parsed.data.id, metadata: { role: parsed.data.role } }));
+    const mobile = request.headers.get('x-samanvaya-client') === 'flutter';
 
     return NextResponse.json({
       success: true,
       message: 'Login successful.',
       role: parsed.data.role,
+      ...(mobile ? { sessionToken } : {}),
     });
   } catch (error) {
     console.error('Login error:', error);

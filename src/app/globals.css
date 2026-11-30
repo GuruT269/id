@@ -213,6 +213,77 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .ks-stars, .ks-stars::before, .ks-mascot, .ks-tide-orb, .ks-flower { animation: none !important; }
   .ks-world { transition: none; }
 }
+.pocket {
+  min-height: 100vh;
+  color: #24123a;
+  background:
+    radial-gradient(90% 55% at 50% 115%, #ffe66d 0%, #ff8fab 26%, #7b2cbf 58%, #240046 100%);
+  font-family: var(--font-readable), var(--font-kannada), sans-serif;
+  position: relative;
+  overflow: clip;
+}
+html[lang="kn"] .pocket { font-family: var(--font-kannada), var(--font-readable), sans-serif; }
+.pocket-layer { position: absolute; inset: 0; pointer-events: none; }
+.pocket-layer.near { background-image: radial-gradient(#fff 1.6px, transparent 1.8px); background-size: 90px 70px; animation: pocket-drift 36s linear infinite; opacity: .8; }
+.pocket-layer.mid { background-image: radial-gradient(#ffe66d 2px, transparent 2.2px); background-size: 140px 110px; animation: pocket-drift 64s linear infinite reverse; opacity: .55; }
+.pocket-layer.far { background-image: radial-gradient(#fff 1px, transparent 1.2px); background-size: 40px 50px; opacity: .35; }
+@keyframes pocket-drift { to { background-position: -180px 40px; } }
+.pocket-shell { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; position: relative; z-index: 1; }
+.pocket-stage { padding: 18px 16px 8px; }
+.pocket-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.icon-pop, .sticker {
+  min-width: 64px; min-height: 64px; border: 4px solid #24123a; border-radius: 22px;
+  background: #fff3b0; color: #24123a; box-shadow: 5px 5px 0 #24123a; font-weight: 700;
+  display: grid; place-items: center; text-decoration: none; cursor: pointer; font-size: 1.4rem;
+}
+.sticker { border-radius: 999px; padding: 0 18px; font-family: var(--font-cartoon), var(--font-kannada), sans-serif; font-size: 1.2rem; }
+.pocket h1, .planet-name, .pocket .ks-display { font-family: var(--font-cartoon), var(--font-kannada), sans-serif; color: #fff8e7; letter-spacing: 0.01em; text-shadow: 4px 4px 0 #24123a; }
+.buddy-float { width: min(280px, 58vw); margin: 0 auto; filter: drop-shadow(8px 12px 0 rgba(36,18,58,.35)); animation: buddy-bob 3.2s ease-in-out infinite; }
+@keyframes buddy-bob { 50% { transform: translateY(-14px) rotate(-2deg); } }
+.galaxy { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 8px 0 12px; }
+.galaxy i { width: 14px; height: 14px; border-radius: 50%; background: #fff3b0; border: 2px solid #24123a; display: block; }
+.planet-rail { display: flex; gap: 16px; overflow-x: auto; padding: 12px 16px 22px; scroll-snap-type: x mandatory; }
+.planet-door { scroll-snap-align: center; text-decoration: none; color: #24123a; width: 148px; flex: 0 0 auto; text-align: center; }
+.planet-face {
+  width: 124px; height: 124px; margin: 0 auto 8px; border-radius: 50%; border: 6px solid #24123a;
+  box-shadow: 7px 7px 0 #24123a; display: grid; place-items: center; font-size: 2.4rem; position: relative;
+  animation: planet-wobble 4.5s ease-in-out infinite;
+}
+.planet-face span { filter: none; }
+.planet-door:nth-child(odd) .planet-face { animation-delay: -.8s; }
+@keyframes planet-wobble { 50% { transform: translateY(-8px) rotate(3deg); } }
+.planet-name { display: block; font-size: 1.05rem; line-height: 1.1; text-shadow: 2px 2px 0 #24123a; }
+.pocket .ks-scene, .pocket .ks-panel, .launch-card {
+  background: #fffaf0; color: #24123a; border: 5px solid #24123a; border-radius: 28px; box-shadow: 8px 8px 0 #24123a; padding: 18px;
+}
+.pocket .ks-choice, .pocket .ks-button { min-height: 64px; border: 4px solid #24123a; box-shadow: 4px 4px 0 #24123a; border-radius: 18px; background: #fff; color: #24123a; font-weight: 700; }
+.pocket .ks-button { background: #ffe66d; }
+.pocket .ks-choice[aria-pressed="true"] { background: #80ed99; }
+.pocket .ks-kicker, .pocket .ks-note { color: #3d2358; }
+.launch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.launch-pick { border: 5px solid transparent; background: transparent; padding: 6px; border-radius: 28px; cursor: pointer; }
+.launch-pick[aria-pressed="true"] { border-color: #24123a; background: #fff3b0; }
+.celebration { position: relative; height: 220px; overflow: visible; }
+.confetti { position: absolute; left: 50%; font-size: 1.8rem; }
+.celebrate-rocket { width: 160px; margin: 0 auto; display: block; }
+.lagoon-orb { width: min(260px, 70vw); height: min(260px, 70vw); margin: 10px auto; border-radius: 50%; border: 6px solid #24123a; background: radial-gradient(circle at 35% 30%, #fff, #8ecae6 40%, #0077b6); animation: buddy-bob 6s ease-in-out infinite; }
+.lagoon-flower { width: 220px; height: 220px; margin: 10px auto; border-radius: 50%; border: 6px solid #24123a; background: radial-gradient(circle, #fff3b0 0 28%, transparent 30%), conic-gradient(#ff8fab, #ffe66d, #c77dff, #ff8fab); animation: buddy-bob 7s ease-in-out infinite; }
+[data-contrast="high"] .pocket { background: #12081f; color: #fff; }
+[data-contrast="high"] .planet-face, [data-contrast="high"] .icon-pop, [data-contrast="high"] .sticker, [data-contrast="high"] .pocket .ks-choice { border-color: #fff; box-shadow: none; }
+[data-sensory="quiet"] .buddy-float, [data-sensory="quiet"] .planet-face, [data-sensory="quiet"] .pocket-layer, [data-sensory="quiet"] .lagoon-orb, [data-sensory="quiet"] .lagoon-flower { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .buddy-float, .planet-face, .pocket-layer, .lagoon-orb, .lagoon-flower, .ks-desk > section { animation: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ks-desk > section { animation: desk-in .4s ease; }
+}
+@keyframes desk-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.lagoon-guide { width: min(320px, 86vw); height: auto; display: block; margin: 8px auto; }
+.vision-stage { position: relative; max-width: 420px; }
+.vision-stage video, .vision-stage canvas { width: 100%; border-radius: 24px; border: 5px solid #24123a; background: #12081f; }
+.vision-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.camera-live { display: inline-grid; place-items: center; min-height: 48px; padding: 0 14px; border-radius: 999px; background: #ff5d73; color: white; font-weight: 800; }
+
 @media (max-width: 980px) {
   .ks-hero, .ks-orbit, .ks-portals, .ks-worlds, .ks-path, .ks-learner, .ks-staff { grid-template-columns: 1fr; }
   .ks-dock { position: sticky; bottom: 0; top: auto; height: auto; width: 100%; flex-direction: row; overflow: auto; order: 2; }
