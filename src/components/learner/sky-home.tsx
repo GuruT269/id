@@ -2,24 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import { Buddy, PlanetFace } from "@/components/mascots";
+import { useReducedMotion } from "framer-motion";
 import { worlds, wellbeingWorld } from "@/lib/worlds";
 import { experienceProfiles, type AgeBand } from "@/lib/experience";
 import { getActivity } from "@/lib/activities";
 import { t, type Locale } from "@/lib/i18n";
 import { playCue } from "@/components/learner/sounds";
-
-const glyphs: Record<string, [string, string]> = {
-  echo: ["#b388ff", "💬"],
-  archive: ["#ffe66d", "🔮"],
-  orbit: ["#80ed99", "🧪"],
-  borough: ["#ffb703", "🏠"],
-  pigment: ["#ff8fab", "🎨"],
-  firefly: ["#ffd166", "👋"],
-  circuit: ["#8ecae6", "🤖"],
-  tide: ["#90e0ef", "🌊"],
-};
+import { planetTones } from "@/lib/planet-tones";
+import { OrbitView } from "@/components/learner/orbit-view";
 
 type Profile = {
   displayName?: string;
@@ -31,6 +21,8 @@ type Profile = {
     rocket?: "mango" | "grape" | "mint";
     buddy?: "zip" | "peb" | "nib";
     wellbeingEnabled?: boolean;
+    sensoryFriendly?: boolean;
+    reducedMotion?: boolean;
   };
 };
 
@@ -54,57 +46,46 @@ export function SkyHome() {
       setSessions(sessionData.sessions ?? []);
       setAssignments(assignmentData.assignments ?? []);
       setStars(Number(rewards.totalStars ?? 0));
-    }).catch(() => setError("The launch pad could not load saved practice yet."));
+    }).catch(() => setError("Saved practice could not be loaded."));
   }, []);
 
   const band = (profile.experience ?? "adventure") as AgeBand;
   const presentation = experienceProfiles[band];
   const locale: Locale = profile.preferences?.language === "kn" ? "kn" : "en";
   const sound = profile.preferences?.soundEnabled !== false;
-  const buddy = profile.preferences?.buddy ?? (band === "independent" ? "nib" : band === "creative" ? "peb" : "zip");
-  const rocket = profile.preferences?.rocket ?? "mango";
+  const calm = Boolean(reduce || profile.preferences?.reducedMotion || profile.preferences?.sensoryFriendly);
   const resume = sessions.find((session) => session.completed !== true);
-  const openAssignments = assignments.filter((item) => ["ASSIGNED", "STARTED", "IN_PROGRESS"].includes(String(item.status)));
-  const today = openAssignments[0];
+  const today = assignments.find((item) => ["ASSIGNED", "STARTED", "IN_PROGRESS"].includes(String(item.status)));
+  const planets = [
+    ...worlds.map((world) => ({ slug: world.slug, title: locale === "kn" ? world.kannada : world.title, color: planetTones[world.id] })),
+    ...(profile.preferences?.wellbeingEnabled === false ? [] : [{ slug: "wellbeing", title: locale === "kn" ? wellbeingWorld.kannada : wellbeingWorld.title, color: planetTones.tide }]),
+  ];
 
   return (
-    <section>
-      <div className="pocket-top">
-        <p className="planet-name" style={{ fontSize: "1.4rem" }}>{profile.displayName || t(locale, "home")}</p>
-        <span className="galaxy" aria-label={`${stars} stars`}>
-          {Array.from({ length: Math.min(12, Math.max(stars, 1)) }, (_, index) => <i key={index} style={{ opacity: index < stars ? 1 : 0.25 }} />)}
-        </span>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center", gap: 8 }}>
+    <section className="glass-home">
+      <header className="glass-hud">
         <div>
-          <p>{presentation.prompt}</p>
-          {today && (
-            <Link className="sticker" href={`/learner/activities/${String(today.activityKey)}`} onClick={() => playCue("tap", sound)}>
-              {getActivity(String(today.activityKey))?.title ?? t(locale, "today")}
-            </Link>
-          )}
-          {resume && !today && <Link className="sticker" href={`/learner/activities/${String(resume.activityKey)}`}>{t(locale, "resume")}</Link>}
+          <p className="ks-kicker">{presentation.name}</p>
+          <h1>{profile.displayName || t(locale, "home")}</h1>
         </div>
-        <motion.div animate={reduce ? undefined : { y: [0, -12, 0] }} transition={{ duration: 3.2, repeat: Infinity }}>
-          <Buddy name={buddy} rocket={rocket} className="buddy-float" />
-        </motion.div>
-      </div>
-      {error && <p role="alert">{error}</p>}
-      {profile.displayName && profile.preferences?.onboardingComplete !== true && <LaunchPad name={profile.displayName} sound={sound} />}
-      <div className="planet-rail" aria-label={t(locale, "worlds")}>
-        {worlds.map((world) => (
-          <Link key={world.slug} className="planet-door" href={`/learner/world/${world.slug}`} onClick={() => playCue("tap", sound)}>
-            <PlanetFace tint={glyphs[world.id][0]} glyph={glyphs[world.id][1]} />
-            <span className="planet-name">{locale === "kn" ? world.kannada : world.title}</span>
-          </Link>
+        <p className="glass-stars" aria-label={`${stars} stars`}>{stars}</p>
+      </header>
+      <OrbitView
+        planets={planets}
+        calm={calm}
+        hrefFor={(slug) => (slug === "wellbeing" ? "/learner/wellbeing" : `/learner/world/${slug}`)}
+      />
+      <nav className="glass-captions" aria-label={t(locale, "worlds")}>
+        {planets.map((planet) => (
+          <Link key={planet.slug} href={planet.slug === "wellbeing" ? "/learner/wellbeing" : `/learner/world/${planet.slug}`}>{planet.title}</Link>
         ))}
-        {profile.preferences?.wellbeingEnabled !== false && (
-          <Link className="planet-door" href="/learner/wellbeing" onClick={() => playCue("tap", sound)}>
-            <PlanetFace tint={glyphs.tide[0]} glyph={glyphs.tide[1]} />
-            <span className="planet-name">{locale === "kn" ? wellbeingWorld.kannada : wellbeingWorld.title}</span>
-          </Link>
-        )}
+      </nav>
+      <div className="glass-hud glass-actions">
+        {today && <Link className="sticker" href={`/learner/activities/${String(today.activityKey)}`} onClick={() => playCue("tap", sound)}>{getActivity(String(today.activityKey))?.title ?? t(locale, "today")}</Link>}
+        {resume && !today && <Link className="sticker" href={`/learner/activities/${String(resume.activityKey)}`}>{t(locale, "resume")}</Link>}
+        {error && <p role="alert">{error}</p>}
       </div>
+      {profile.displayName && profile.preferences?.onboardingComplete !== true && <LaunchPad name={profile.displayName} sound={sound} />}
     </section>
   );
 }
@@ -116,6 +97,11 @@ function LaunchPad({ name, sound }: { name: string; sound: boolean }) {
   const [band, setBand] = useState("adventure");
   const [displayName, setDisplayName] = useState(name);
   const [message, setMessage] = useState("");
+  const vessels = [
+    ["zip", "Halo", "#d7e4ff"],
+    ["peb", "Arc", "#f0a3c2"],
+    ["nib", "Prism", "#7ee0d0"],
+  ] as const;
 
   async function launch() {
     playCue("launch", sound);
@@ -131,7 +117,7 @@ function LaunchPad({ name, sound }: { name: string; sound: boolean }) {
       }),
     });
     if (!response.ok) {
-      setMessage("Launch could not be saved.");
+      setMessage("That choice could not be saved.");
       return;
     }
     window.dispatchEvent(new Event("learner-experience-updated"));
@@ -139,35 +125,36 @@ function LaunchPad({ name, sound }: { name: string; sound: boolean }) {
   }
 
   return (
-    <div className="launch-card" style={{ marginTop: 12 }}>
-      <h2 className="planet-name">Pick a rocket</h2>
+    <div className="launch-card glass-onboard">
+      <h2>Choose a vessel</h2>
+      <div className="launch-grid">
+        {vessels.map(([id, label, color]) => (
+          <button key={id} type="button" className="launch-pick" aria-pressed={buddy === id} onClick={() => { setBuddy(id); playCue("tap", sound); }}>
+            <span className="glass-swatch" style={{ background: color }} />
+            {label}
+          </button>
+        ))}
+      </div>
       <div className="launch-grid">
         {(["mango", "grape", "mint"] as const).map((color) => (
-          <button key={color} type="button" className="launch-pick" aria-pressed={rocket === color} onClick={() => { setRocket(color); playCue("tap", sound); }}>
-            <Buddy name="zip" rocket={color} className="buddy-float" />
-          </button>
-        ))}
-      </div>
-      <h2 className="planet-name">Pick a buddy</h2>
-      <div className="launch-grid">
-        {(["zip", "peb", "nib"] as const).map((nameKey) => (
-          <button key={nameKey} type="button" className="launch-pick" aria-pressed={buddy === nameKey} onClick={() => { setBuddy(nameKey); playCue("tap", sound); }}>
-            <Buddy name={nameKey} rocket={rocket} className="buddy-float" />
+          <button key={color} type="button" className="launch-pick" aria-pressed={rocket === color} onClick={() => setRocket(color)}>
+            <span className={`glass-swatch tone-${color}`} />
+            {color}
           </button>
         ))}
       </div>
       <div className="launch-grid">
-        {[["early", "Tiny"], ["adventure", "Zippy"], ["creative", "Maker"], ["independent", "Pilot"]].map(([value, label]) => (
-          <button key={value} type="button" className="sticker" aria-pressed={band === value} onClick={() => setBand(value)}>{label}</button>
+        {(["early", "adventure", "creative", "independent"] as const).map((value) => (
+          <button key={value} type="button" className="sticker" aria-pressed={band === value} onClick={() => setBand(value)}>{experienceProfiles[value].name}</button>
         ))}
       </div>
-      <div className="ks-row" style={{ marginTop: 10 }}>
+      <div className="ks-row">
         <button type="button" className="sticker" aria-pressed={language === "en"} onClick={() => setLanguage("en")}>English</button>
         <button type="button" className="sticker" aria-pressed={language === "kn"} onClick={() => setLanguage("kn")}>ಕನ್ನಡ</button>
       </div>
       <label className="ks-field">Name<input value={displayName} onChange={(event) => setDisplayName(event.target.value)} /></label>
       {message && <p role="alert">{message}</p>}
-      <button className="sticker" type="button" onClick={() => void launch()}>Launch</button>
+      <button className="sticker" type="button" onClick={() => void launch()}>Enter</button>
     </div>
   );
 }

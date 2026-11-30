@@ -8,13 +8,13 @@ import { t, type Locale } from "@/lib/i18n";
 import { playCue } from "@/components/learner/sounds";
 
 const links = [
-  ["/", "home", "🚀"],
-  ["/world", "worlds", "🪐"],
-  ["/journey", "journey", "✨"],
-  ["/activities", "activities", "🎮"],
-  ["/wellbeing", "wellbeing", "🌊"],
-  ["/rewards", "rewards", "⭐"],
-  ["/settings", "settings", "🎧"],
+  ["/", "home"],
+  ["/world", "worlds"],
+  ["/journey", "journey"],
+  ["/activities", "activities"],
+  ["/wellbeing", "wellbeing"],
+  ["/rewards", "rewards"],
+  ["/settings", "settings"],
 ] as const;
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -63,17 +63,17 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="pocket-shell">
         <div className="pocket-stage" id="main">{children}</div>
         <nav className="planet-rail" aria-label="Learner">
-          {links.map(([href, key, icon]) => {
+          {links.map(([href, key]) => {
             const path = `/learner${href === "/" ? "" : href}`;
             const current = href === "/" ? pathname === "/learner" : pathname.startsWith(path);
             return (
-              <Link key={path} href={path} className="icon-pop" aria-current={current ? "page" : undefined} aria-label={t(locale, key)} onClick={() => playCue("tap", sound)}>
-                <span aria-hidden="true">{icon}</span>
+              <Link key={path} href={path} className="icon-pop" aria-current={current ? "page" : undefined} onClick={() => playCue("tap", sound)}>
+                {t(locale, key)}
               </Link>
             );
           })}
-          <button type="button" className="icon-pop" aria-label={sound ? "Mute sounds" : "Play sounds"} onClick={() => setSound((value) => !value)}>{sound ? "🔊" : "🔇"}</button>
-          <button type="button" className="icon-pop" onClick={logout} aria-label={t(locale, "signOut")}>🚪</button>
+          <button type="button" className="icon-pop" onClick={() => setSound((value) => !value)}>{sound ? "Sound" : "Quiet"}</button>
+          <button type="button" className="icon-pop" onClick={logout}>{t(locale, "signOut")}</button>
         </nav>
       </div>
     </div>

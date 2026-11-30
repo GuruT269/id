@@ -284,6 +284,63 @@ html[lang="kn"] .pocket { font-family: var(--font-kannada), var(--font-readable)
 .vision-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .camera-live { display: inline-grid; place-items: center; min-height: 48px; padding: 0 14px; border-radius: 999px; background: #ff5d73; color: white; font-weight: 800; }
 
+.pocket, .ks-staff, .ks-staff.parent {
+  color: #f4f1ea;
+  background:
+    radial-gradient(70% 50% at 15% -10%, rgba(196, 181, 253, 0.22), transparent 50%),
+    radial-gradient(50% 40% at 100% 0%, rgba(126, 224, 208, 0.14), transparent 46%),
+    #07080d;
+  font-family: var(--font-sans), var(--font-kannada), sans-serif;
+}
+.pocket h1, .planet-name, .pocket .ks-display, .glass-title, .ks-strip strong, .ks-index {
+  font-family: var(--font-display), var(--font-kannada), sans-serif;
+  color: #f7f4ee;
+  text-shadow: none;
+  letter-spacing: -0.04em;
+}
+.glass-title { font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: 0.95; margin: 12px 0; }
+.glass-lead { max-width: 36rem; color: #d9d3c8; font-size: 1.15rem; }
+.glass-portals, .glass-ring { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+.glass-portals a, .icon-pop, .sticker, .pocket .ks-choice, .pocket .ks-button, .ks-panel, .ks-scene, .launch-card, .ks-rail, .ks-log article {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 40px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  color: #f7f4ee;
+}
+.glass-portals a { text-decoration: none; min-width: 180px; min-height: 120px; padding: 18px; border-radius: 22px; display: grid; align-content: end; }
+.glass-portals a span { color: #c9c2b6; }
+.icon-pop, .sticker { border-radius: 999px; min-height: 52px; font-family: var(--font-sans), var(--font-kannada), sans-serif; font-size: 0.95rem; padding: 0 16px; }
+.orbit-stage { height: min(62vh, 560px); border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: radial-gradient(circle at 50% 40%, #161a24, #07080d); }
+.orbit-stage canvas { display: block; width: 100%; height: 100%; }
+.glass-home { display: grid; gap: 12px; }
+.glass-hud { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+.glass-hud h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 4rem); }
+.glass-stars { font-family: var(--font-display), sans-serif; font-size: 2.4rem; margin: 0; }
+.glass-actions { justify-content: flex-start; }
+.glass-onboard { margin-top: 8px; }
+.glass-swatch { width: 72px; height: 72px; border-radius: 50%; display: block; margin: 0 auto 8px; border: 1px solid rgba(255,255,255,0.4); box-shadow: inset 0 -12px 20px rgba(0,0,0,0.25), 0 10px 24px rgba(0,0,0,0.3); }
+.tone-mango { background: #e8a87c; }
+.tone-grape { background: #c4b5fd; }
+.tone-mint { background: #7ee0d0; }
+.glass-disc { width: 112px; height: 112px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); color: #17140f; font-weight: 700; }
+.glass-captions { display: flex; gap: 10px; overflow: auto; padding-bottom: 4px; }
+.glass-captions a { color: #f7f4ee; text-decoration: none; min-height: 44px; display: grid; place-items: center; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); white-space: nowrap; }
+.launch-pick[aria-pressed="true"], .sticker[aria-pressed="true"], .pocket .ks-choice[aria-pressed="true"] { background: rgba(255,255,255,0.16); color: #f7f4ee; }
+.glass-guide { height: 160px; display: grid; place-items: center; }
+.glass-guide-ring { width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.85), rgba(185,212,232,0.2) 42%, rgba(126,224,208,0.35)); border: 1px solid rgba(255,255,255,0.45); box-shadow: inset 0 -16px 24px rgba(0,0,0,0.25); }
+.glass-guide-seat { width: 90px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.35); }
+.light-mote { width: 10px; height: 10px; border-radius: 50%; background: #f7f4ee; box-shadow: 0 0 18px #d7e4ff; position: absolute; left: 50%; }
+.ks-staff, .ks-staff.parent { min-height: 100vh; }
+.ks-rail, .ks-staff.parent .ks-rail { background: rgba(255,255,255,0.04); border-right: 1px solid rgba(255,255,255,0.1); }
+.ks-desk, .ks-staff.parent .ks-desk { background: transparent; }
+.ks-rail a[aria-current="page"] { background: rgba(255,255,255,0.1); color: #f7f4ee; }
+.ks-strip a, .ks-strip div { border-right-color: rgba(255,255,255,0.16); }
+[data-sensory="quiet"] .orbit-stage { background: #10131a; }
+@media (prefers-reduced-motion: reduce) {
+  .glass-guide-ring, .light-mote { animation: none !important; }
+}
+
 @media (max-width: 980px) {
   .ks-hero, .ks-orbit, .ks-portals, .ks-worlds, .ks-path, .ks-learner, .ks-staff { grid-template-columns: 1fr; }
   .ks-dock { position: sticky; bottom: 0; top: auto; height: auto; width: 100%; flex-direction: row; overflow: auto; order: 2; }

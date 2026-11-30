@@ -1,21 +1,16 @@
 import Link from "next/link";
-import { Zip } from "@/components/mascots";
 
 export default function Home() {
   return (
-    <main id="main" className="pocket">
-      <div className="pocket-layer far" aria-hidden="true" />
-      <div className="pocket-layer near" aria-hidden="true" />
+    <main id="main" className="pocket glass-entry">
       <div className="pocket-stage">
-        <p className="planet-name">NCET · SAMANVAYA</p>
-        <div style={{ display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: 12, alignItems: "center" }}>
-          <h1 className="planet-name" style={{ fontSize: "clamp(3rem, 8vw, 6rem)", margin: 0 }}>Blast off into practice.</h1>
-          <Zip className="buddy-float" />
-        </div>
-        <nav className="planet-rail" aria-label="Choose a space">
-          <Link className="planet-door" href="/learner/auth"><span className="planet-face" style={{ background: "#ffb703" }}>🚀</span><span className="planet-name">Learner</span></Link>
-          <Link className="planet-door" href="/teacher/login"><span className="planet-face" style={{ background: "#80ed99" }}>📋</span><span className="planet-name">Teacher</span></Link>
-          <Link className="planet-door" href="/parent/login"><span className="planet-face" style={{ background: "#ff8fab" }}>🏠</span><span className="planet-name">Parent</span></Link>
+        <p className="ks-kicker">NCET · SAMANVAYA</p>
+        <h1 className="glass-title">A quiet orbit for practice.</h1>
+        <p className="glass-lead">Three spaces. One record. Learners move among luminous worlds. Teachers and families keep a clear glass desk.</p>
+        <nav className="glass-portals" aria-label="Choose a space">
+          <Link href="/learner/auth"><strong>Learner</strong><span>Enter the orbit</span></Link>
+          <Link href="/teacher/login"><strong>Teacher</strong><span>Evidence and decisions</span></Link>
+          <Link href="/parent/login"><strong>Parent</strong><span>Approved progress</span></Link>
         </nav>
       </div>
     </main>

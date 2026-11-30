@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getActivity } from "@/lib/activities";
 import { getWorld } from "@/lib/worlds";
+import { planetTones } from "@/lib/planet-tones";
+import { WorldStage } from "@/components/learner/world-stage";
 
 export const instant = false;
 
@@ -14,7 +16,7 @@ export default async function WorldPage({ params }: PageProps<"/learner/world/[s
       <p className="ks-kicker">{world.domain}</p>
       <h1 className="ks-display" style={{ fontSize: "clamp(2.8rem, 6vw, 4.8rem)" }}>{world.title}</h1>
       <p>{world.summary}</p>
-      <div className="ks-world" data-world={world.id} style={{ minHeight: 120, margin: "12px 0 20px" }} aria-hidden="true" />
+      <WorldStage slug={world.slug} title={world.title} color={planetTones[world.id] ?? "#d7e4ff"} />
       <div className="ks-log">
         {world.activityKeys.map((key) => {
           const activity = getActivity(key);
