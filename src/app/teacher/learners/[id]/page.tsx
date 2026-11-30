@@ -1,6 +1,8 @@
-import { LearnerRecordDetail } from '@/components/learner-record-detail';
+import { LearnerRecord } from "@/components/staff/learner-record";
+
 export const instant = false;
-export default async function TeacherLearnerPage({ params }: PageProps<'/teacher/learners/[id]'>) {
+
+export default async function TeacherLearnerPage({ params }: PageProps<"/teacher/learners/[id]">) {
   const { id } = await params;
-  return <LearnerRecordDetail role="TEACHER" learnerId={id} />;
+  return <LearnerRecord id={id} />;
 }

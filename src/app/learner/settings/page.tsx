@@ -1,7 +1,7 @@
-import LearnerSettingsPage from './settings-client';
+import { LearnerSettings } from "@/components/learner/learner-settings";
 
 export const instant = false;
 
-export default function LearnerSettingsRoute() {
-  return <LearnerSettingsPage />;
+export default function SettingsPage() {
+  return <LearnerSettings />;
 }

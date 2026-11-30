@@ -1,2 +1,7 @@
-import { RoleLogin } from '@/components/role-login';
-export default function TeacherLogin() { return <RoleLogin role="TEACHER" />; }
+import { SignIn } from "@/components/auth/sign-in";
+
+export const instant = false;
+
+export default function TeacherLoginPage() {
+  return <SignIn role="TEACHER" />;
+}

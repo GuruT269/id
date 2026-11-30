@@ -1,12 +1,12 @@
-import { notFound } from 'next/navigation';
-import { ActivityRunner } from '@/components/activity-runner';
-import { getActivity } from '@/lib/activities';
+import { notFound } from "next/navigation";
+import { getActivity } from "@/lib/activities";
+import { ActivityPlayer } from "@/components/learner/activity-player";
 
 export const instant = false;
 
-export default async function ActivityPage({ params }: PageProps<'/learner/activities/[activityKey]'>) {
+export default async function ActivityPage({ params }: PageProps<"/learner/activities/[activityKey]">) {
   const { activityKey } = await params;
   const activity = getActivity(activityKey);
   if (!activity) notFound();
-  return <ActivityRunner key={activity.key} activity={activity} />;
+  return <ActivityPlayer activity={activity} />;
 }

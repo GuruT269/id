@@ -7,19 +7,28 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "contract:emit": "prisma contract emit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "contract:emit": "prisma contract emit",
+    "vision:models": "node scripts/download-vision-models.mjs"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3",
     "@prisma/client": "^7.10.1",
     "@prisma/orm-postgres": "^8.0.0-rc.24",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
+    "framer-motion": "^14.14.0",
     "jose": "^6.2.18",
     "lucide-react": "^1.77.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "recharts": "^3.11.0",
+    "three": "^0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

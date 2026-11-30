@@ -1,6 +1,21 @@
-import Link from 'next/link';
-import { activities } from '@/lib/activities';
+import Link from "next/link";
+import { activities } from "@/lib/activities";
+
+export const instant = false;
 
 export default function ActivitiesPage() {
-  return <main className="learner-library"><span className="section-kicker">CHOOSE ONE TO PRACTICE</span><h1>My activities</h1><p>Each activity has a clear learning goal. Go at your own pace and ask for help when you need it.</p><div className="library-grid">{activities.map((activity, index) => <Link className="library-card" key={activity.key} href={`/learner/activities/${activity.key}`}><span className="library-number">{String(index + 1).padStart(2, '0')}</span><small>{activity.category}</small><strong>{activity.title}</strong><p>{activity.objective}</p><span className="library-start">Start activity →</span></Link>)}</div></main>;
+  return (
+    <section>
+      <h1 className="ks-display" style={{ fontSize: "3.2rem" }}>All activities</h1>
+      <div className="ks-log">
+        {activities.map((activity) => (
+          <article key={activity.key}>
+            <span className="ks-index">{activity.difficulty}</span>
+            <div><strong>{activity.title}</strong><p>{activity.objective}</p></div>
+            <Link href={`/learner/activities/${activity.key}`}>Play</Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }

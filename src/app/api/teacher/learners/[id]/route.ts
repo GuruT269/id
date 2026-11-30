@@ -8,6 +8,8 @@ const experienceUpdateSchema = z.object({
   ageBand: z.enum(['early', 'adventure', 'creative', 'independent']).optional(),
   preferences: z.object({
     soundEnabled: z.boolean().optional(), reducedMotion: z.boolean().optional(), highContrast: z.boolean().optional(),
+    sensoryFriendly: z.boolean().optional(), wellbeingEnabled: z.boolean().optional(), tts: z.boolean().optional(),
+    language: z.enum(['en', 'kn']).optional(),
     textSize: z.enum(['standard', 'large', 'largest']).optional(), favoriteCharacter: z.string().max(40).optional(), environment: z.string().max(40).optional(),
   }).strict().optional(),
 }).strict();

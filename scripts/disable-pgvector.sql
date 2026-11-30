@@ -1,0 +1,2 @@
+ALTER TABLE "RagChunk" DROP COLUMN IF EXISTS "embeddingVec";
+DROP EXTENSION IF EXISTS vector;

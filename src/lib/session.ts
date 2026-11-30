@@ -1,6 +1,6 @@
 
 import { SignJWT, jwtVerify } from 'jose';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 
 const COOKIE_NAME = 'samanvaya_session';
 const SESSION_DURATION = 60 * 60 * 24 * 7;
@@ -15,7 +15,7 @@ function getSecret(): Uint8Array {
   return new TextEncoder().encode(secret);
 }
 
-export async function createSession(userId: string, role: string): Promise<void> {
+export async function createSession(userId: string, role: string): Promise<string> {
   const expiresAt = new Date(Date.now() + SESSION_DURATION * 1000);
 
   const token = await new SignJWT({ role })
@@ -36,11 +36,14 @@ export async function createSession(userId: string, role: string): Promise<void>
     expires: expiresAt,
     path: '/',
   });
+  return token;
 }
 
 export async function verifySession(): Promise<{ userId: string; role: string } | null> {
+  const headerStore = await headers();
+  const bearer = headerStore.get('authorization');
   const cookieStore = await cookies();
-  const token = cookieStore.get(COOKIE_NAME)?.value;
+  const token = bearer?.toLowerCase().startsWith('bearer ') ? bearer.slice(7).trim() : cookieStore.get(COOKIE_NAME)?.value;
 
   if (!token) {
     return null;

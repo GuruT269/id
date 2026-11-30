@@ -4,6 +4,8 @@ import { db } from '@/prisma/db';
 import { hashPassword } from '@/lib/password';
 import { registerSchema } from '@/lib/auth-validation';
 import { createSession } from '@/lib/session';
+import { clientKey, rateLimit } from '@/lib/security/rate-limit';
+import { safePlatform, writeAudit } from '@/lib/server/platform';
 
 function isEmailUniqueViolation(error: unknown): boolean {
   let current: unknown = error;
@@ -28,6 +30,8 @@ function isEmailUniqueViolation(error: unknown): boolean {
 }
 
 export async function POST(request: Request) {
+  const limit = rateLimit(clientKey(request, 'register'), 5, 60 * 60 * 1000);
+  if (!limit.ok) return NextResponse.json({ error: 'Too many registration attempts. Try again later.' }, { status: 429 });
   try {
     const body: unknown = await request.json();
     const validation = registerSchema.safeParse(body);
@@ -43,6 +47,10 @@ export async function POST(request: Request) {
     }
 
     const { displayName, email, password, role, invitationCode, ageBand } = validation.data;
+
+    if (role === 'LEARNER' && process.env.LEARNER_OPEN_REGISTRATION === 'false') {
+      return NextResponse.json({ error: 'A teacher creates learner accounts. Ask your teacher to sign you in.' }, { status: 403 });
+    }
 
     if (role === 'TEACHER' && (!process.env.TEACHER_INVITE_CODE || invitationCode !== process.env.TEACHER_INVITE_CODE)) {
       return NextResponse.json(
@@ -115,6 +123,7 @@ export async function POST(request: Request) {
     });
 
     await createSession(userId, role);
+    await safePlatform(() => writeAudit({ actorUserId: userId, action: 'auth.register', entityType: 'User', entityId: userId, metadata: { role } }));
 
     return NextResponse.json(
       {

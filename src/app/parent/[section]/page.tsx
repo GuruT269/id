@@ -1,11 +1,12 @@
-import { notFound } from 'next/navigation';
-import { RoleSection } from '@/components/role-section';
+import { notFound } from "next/navigation";
+import { ParentDesk } from "@/components/staff/parent-desk";
 
 export const instant = false;
 
-const allowed = ['learners', 'activities', 'progress', 'reports', 'communication'];
-export default async function ParentSectionPage({ params }: PageProps<'/parent/[section]'>) {
+const allowed = ["milestones", "activities", "progress", "home", "messages", "reports", "consent"];
+
+export default async function ParentSectionPage({ params }: PageProps<"/parent/[section]">) {
   const { section } = await params;
   if (!allowed.includes(section)) notFound();
-  return <RoleSection role="PARENT" section={section} />;
+  return <ParentDesk section={section} />;
 }
