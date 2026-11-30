@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { db } from '@/prisma/db';
 import { execute, rows } from '@/lib/server/roles';
+import { audienceAllowed, chunks, lexicalScore } from '@/lib/rag/text';
 
 export type RagPipeline = 'LEARNING_CONTENT' | 'LEARNER_PROGRESS' | 'SUPPORT';
 export type RagSource = { id: string; title: string; source: string; content: string; score: number; metadata: Record<string, unknown> };
@@ -31,35 +32,6 @@ const approvedResources = [
     content: 'Record the activity version, objective, responses, correctness where meaningful, hints, assistance type, start and finish, and teacher observation. Separate raw evidence from generated summaries. Assistance categories describe what happened during a task and are not diagnoses. Response time is contextual information and must not be treated as intelligence or ability.',
   },
 ];
-
-function tokenize(value: string) {
-  return value.toLowerCase().normalize('NFKD').match(/[\p{L}\p{N}]+/gu) ?? [];
-}
-
-function lexicalScore(query: string, text: string) {
-  const terms = new Set(tokenize(query).filter((word) => word.length > 2));
-  if (!terms.size) return 0;
-  const words = tokenize(text);
-  const counts = new Map<string, number>();
-  for (const word of words) counts.set(word, (counts.get(word) ?? 0) + 1);
-  let score = 0;
-  for (const term of terms) {
-    const count = counts.get(term) ?? 0;
-    if (count) score += 1 + Math.log1p(count);
-  }
-  return score / Math.sqrt(Math.max(words.length, 1));
-}
-
-function chunks(text: string, size = 850, overlap = 120) {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  const output: string[] = [];
-  for (let start = 0; start < clean.length; start += size - overlap) {
-    const part = clean.slice(start, start + size).trim();
-    if (part) output.push(part);
-    if (start + size >= clean.length) break;
-  }
-  return output;
-}
 
 async function providerEmbeddings(input: string[]) {
   const key = process.env.AI_API_KEY;
@@ -161,10 +133,7 @@ export async function retrieveProgress(query: string, evidence: Array<{ id: stri
 
 export async function retrieveSupport(query: string, audience: 'TEACHER' | 'PARENT', limit = 5): Promise<RagSource[]> {
   const sources = await retrieveFromPipeline(query, 'SUPPORT', limit * 2);
-  return sources.filter((source) => {
-    const audienceValue = source.metadata.audience;
-    return audienceValue === undefined || audienceValue === 'BOTH' || audienceValue === audience;
-  }).slice(0, limit);
+  return sources.filter((source) => audienceAllowed(source.metadata.audience, audience)).slice(0, limit);
 }
 
 export async function generateGroundedAnswer(question: string, context: RagSource[], audience: string) {

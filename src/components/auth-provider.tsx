@@ -28,7 +28,7 @@ const AuthContext = createContext<AuthContextValue>({
   logout: async () => {},
 });
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ children, home = "/learner/auth" }: { children: ReactNode; home?: string }) {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -61,9 +61,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       setUser(null);
-      router.push("/learner/auth");
+      router.push(home);
     }
-  }, [router]);
+  }, [router, home]);
 
   return (
     <AuthContext value={{ user, loading, logout }}>

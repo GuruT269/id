@@ -1,2 +1,7 @@
-import { RoleLogin } from '@/components/role-login';
-export default function ParentLogin() { return <RoleLogin role="PARENT" />; }
+import { SignIn } from "@/components/auth/sign-in";
+
+export const instant = false;
+
+export default function ParentLoginPage() {
+  return <SignIn role="PARENT" />;
+}

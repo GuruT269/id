@@ -23,9 +23,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'188d1435dbad39759d73a8571e679a29f7b70299778ae955160356456a2e58c5'>;
+  StorageHashBase<'c224a6af73194eb87e0c51508ae94e071472db36edc7055e58d3d7704271a402'>;
 export type ExecutionHash =
-  ExecutionHashBase<'c6dfee1fe0cedc3a5aef43ba23ee3de7f8b132371ade9752ea004fef7c9964ea'>;
+  ExecutionHashBase<'5cd6835f04ae2a8e32afc865eb1efa72eb5882166d52d436ec120bc7817b7c79'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -378,6 +378,19 @@ export namespace Models {
     updatedAt: FieldOutputTypes['public']['ActivityAssignment']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
+  export type public_ActivityTemplate = {
+    activityKey: FieldOutputTypes['public']['ActivityTemplate']['activityKey'];
+    createdAt: FieldOutputTypes['public']['ActivityTemplate']['createdAt'];
+    goal: FieldOutputTypes['public']['ActivityTemplate']['goal'];
+    id: FieldOutputTypes['public']['ActivityTemplate']['id'];
+    spec: FieldOutputTypes['public']['ActivityTemplate']['spec'];
+    status: FieldOutputTypes['public']['ActivityTemplate']['status'];
+    teacherId: FieldOutputTypes['public']['ActivityTemplate']['teacherId'];
+    title: FieldOutputTypes['public']['ActivityTemplate']['title'];
+    updatedAt: FieldOutputTypes['public']['ActivityTemplate']['updatedAt'];
+    teacher: public_TeacherProfile;
+    readonly [RelationKeys]?: 'teacher';
+  };
   export type public_AiInsight = {
     agent: FieldOutputTypes['public']['AiInsight']['agent'];
     createdAt: FieldOutputTypes['public']['AiInsight']['createdAt'];
@@ -392,7 +405,20 @@ export namespace Models {
     reviewedAt: FieldOutputTypes['public']['AiInsight']['reviewedAt'];
     reviewedByUserId: FieldOutputTypes['public']['AiInsight']['reviewedByUserId'];
     status: FieldOutputTypes['public']['AiInsight']['status'];
-    readonly [RelationKeys]?: never;
+    decisions: public_RecommendationDecision[];
+    outcomes: public_RecommendationOutcome[];
+    readonly [RelationKeys]?: 'decisions' | 'outcomes';
+  };
+  export type public_AuditEvent = {
+    action: FieldOutputTypes['public']['AuditEvent']['action'];
+    actorUserId: FieldOutputTypes['public']['AuditEvent']['actorUserId'];
+    createdAt: FieldOutputTypes['public']['AuditEvent']['createdAt'];
+    entityId: FieldOutputTypes['public']['AuditEvent']['entityId'];
+    entityType: FieldOutputTypes['public']['AuditEvent']['entityType'];
+    id: FieldOutputTypes['public']['AuditEvent']['id'];
+    metadata: FieldOutputTypes['public']['AuditEvent']['metadata'];
+    actor: public_User | null;
+    readonly [RelationKeys]?: 'actor';
   };
   export type public_ConsentRecord = {
     consentVersion: FieldOutputTypes['public']['ConsentRecord']['consentVersion'];
@@ -422,6 +448,31 @@ export namespace Models {
     learner: public_LearnerProfile;
     readonly [RelationKeys]?: 'learner';
   };
+  export type public_GestureEvent = {
+    approximate: FieldOutputTypes['public']['GestureEvent']['approximate'];
+    assistanceCategory: FieldOutputTypes['public']['GestureEvent']['assistanceCategory'];
+    confidence: FieldOutputTypes['public']['GestureEvent']['confidence'];
+    createdAt: FieldOutputTypes['public']['GestureEvent']['createdAt'];
+    id: FieldOutputTypes['public']['GestureEvent']['id'];
+    kind: FieldOutputTypes['public']['GestureEvent']['kind'];
+    label: FieldOutputTypes['public']['GestureEvent']['label'];
+    learnerId: FieldOutputTypes['public']['GestureEvent']['learnerId'];
+    sessionId: FieldOutputTypes['public']['GestureEvent']['sessionId'];
+    source: FieldOutputTypes['public']['GestureEvent']['source'];
+    learner: public_LearnerProfile;
+    readonly [RelationKeys]?: 'learner';
+  };
+  export type public_HomeObservation = {
+    assignmentId: FieldOutputTypes['public']['HomeObservation']['assignmentId'];
+    body: FieldOutputTypes['public']['HomeObservation']['body'];
+    createdAt: FieldOutputTypes['public']['HomeObservation']['createdAt'];
+    id: FieldOutputTypes['public']['HomeObservation']['id'];
+    learnerId: FieldOutputTypes['public']['HomeObservation']['learnerId'];
+    parentId: FieldOutputTypes['public']['HomeObservation']['parentId'];
+    learner: public_LearnerProfile;
+    parent: public_ParentProfile;
+    readonly [RelationKeys]?: 'learner' | 'parent';
+  };
   export type public_LearnerProfile = {
     accessibilityConfig: FieldOutputTypes['public']['LearnerProfile']['accessibilityConfig'];
     createdAt: FieldOutputTypes['public']['LearnerProfile']['createdAt'];
@@ -434,18 +485,28 @@ export namespace Models {
     activityAttempts: public_LearningActivityAttempt[];
     consents: public_ConsentRecord[];
     gamification: public_GamificationRecord | null;
+    gestureEvents: public_GestureEvent[];
+    homeObservations: public_HomeObservation[];
     learningSessions: public_LearningSession[];
     mindBodySessions: public_MindBodySession[];
     parentLinks: public_ParentLearner[];
+    reportRecords: public_ReportRecord[];
+    roadmapStages: public_RoadmapStage[];
+    sessionPlans: public_SessionPlan[];
     teacherLinks: public_TeacherLearner[];
     user: public_User;
     readonly [RelationKeys]?:
       | 'activityAttempts'
       | 'consents'
       | 'gamification'
+      | 'gestureEvents'
+      | 'homeObservations'
       | 'learningSessions'
       | 'mindBodySessions'
       | 'parentLinks'
+      | 'reportRecords'
+      | 'roadmapStages'
+      | 'sessionPlans'
       | 'teacherLinks'
       | 'user';
   };
@@ -462,6 +523,23 @@ export namespace Models {
     totalItems: FieldOutputTypes['public']['LearningActivityAttempt']['totalItems'];
     learner: public_LearnerProfile;
     readonly [RelationKeys]?: 'learner';
+  };
+  export type public_LearningDomain = {
+    createdAt: FieldOutputTypes['public']['LearningDomain']['createdAt'];
+    id: FieldOutputTypes['public']['LearningDomain']['id'];
+    key: FieldOutputTypes['public']['LearningDomain']['key'];
+    summary: FieldOutputTypes['public']['LearningDomain']['summary'];
+    title: FieldOutputTypes['public']['LearningDomain']['title'];
+    skills: public_Skill[];
+    readonly [RelationKeys]?: 'skills';
+  };
+  export type public_LearningObjective = {
+    id: FieldOutputTypes['public']['LearningObjective']['id'];
+    key: FieldOutputTypes['public']['LearningObjective']['key'];
+    skillId: FieldOutputTypes['public']['LearningObjective']['skillId'];
+    statement: FieldOutputTypes['public']['LearningObjective']['statement'];
+    skill: public_Skill;
+    readonly [RelationKeys]?: 'skill';
   };
   export type public_LearningSession = {
     activityKey: FieldOutputTypes['public']['LearningSession']['activityKey'];
@@ -494,6 +572,18 @@ export namespace Models {
     learner: public_LearnerProfile;
     readonly [RelationKeys]?: 'learner';
   };
+  export type public_Notification = {
+    body: FieldOutputTypes['public']['Notification']['body'];
+    createdAt: FieldOutputTypes['public']['Notification']['createdAt'];
+    href: FieldOutputTypes['public']['Notification']['href'];
+    id: FieldOutputTypes['public']['Notification']['id'];
+    kind: FieldOutputTypes['public']['Notification']['kind'];
+    readAt: FieldOutputTypes['public']['Notification']['readAt'];
+    title: FieldOutputTypes['public']['Notification']['title'];
+    userId: FieldOutputTypes['public']['Notification']['userId'];
+    user: public_User;
+    readonly [RelationKeys]?: 'user';
+  };
   export type public_ParentLearner = {
     createdAt: FieldOutputTypes['public']['ParentLearner']['createdAt'];
     id: FieldOutputTypes['public']['ParentLearner']['id'];
@@ -511,9 +601,10 @@ export namespace Models {
     id: FieldOutputTypes['public']['ParentProfile']['id'];
     updatedAt: FieldOutputTypes['public']['ParentProfile']['updatedAt'];
     userId: FieldOutputTypes['public']['ParentProfile']['userId'];
+    homeObservations: public_HomeObservation[];
     learnerLinks: public_ParentLearner[];
     user: public_User;
-    readonly [RelationKeys]?: 'learnerLinks' | 'user';
+    readonly [RelationKeys]?: 'homeObservations' | 'learnerLinks' | 'user';
   };
   export type public_RagChunk = {
     content: FieldOutputTypes['public']['RagChunk']['content'];
@@ -540,6 +631,83 @@ export namespace Models {
     updatedAt: FieldOutputTypes['public']['RagDocument']['updatedAt'];
     version: FieldOutputTypes['public']['RagDocument']['version'];
     readonly [RelationKeys]?: never;
+  };
+  export type public_RecommendationDecision = {
+    createdAt: FieldOutputTypes['public']['RecommendationDecision']['createdAt'];
+    decision: FieldOutputTypes['public']['RecommendationDecision']['decision'];
+    id: FieldOutputTypes['public']['RecommendationDecision']['id'];
+    insightId: FieldOutputTypes['public']['RecommendationDecision']['insightId'];
+    note: FieldOutputTypes['public']['RecommendationDecision']['note'];
+    teacherUserId: FieldOutputTypes['public']['RecommendationDecision']['teacherUserId'];
+    insight: public_AiInsight;
+    readonly [RelationKeys]?: 'insight';
+  };
+  export type public_RecommendationOutcome = {
+    createdAt: FieldOutputTypes['public']['RecommendationOutcome']['createdAt'];
+    id: FieldOutputTypes['public']['RecommendationOutcome']['id'];
+    insightId: FieldOutputTypes['public']['RecommendationOutcome']['insightId'];
+    learnerId: FieldOutputTypes['public']['RecommendationOutcome']['learnerId'];
+    summary: FieldOutputTypes['public']['RecommendationOutcome']['summary'];
+    insight: public_AiInsight;
+    readonly [RelationKeys]?: 'insight';
+  };
+  export type public_ReportRecord = {
+    createdAt: FieldOutputTypes['public']['ReportRecord']['createdAt'];
+    format: FieldOutputTypes['public']['ReportRecord']['format'];
+    id: FieldOutputTypes['public']['ReportRecord']['id'];
+    learnerId: FieldOutputTypes['public']['ReportRecord']['learnerId'];
+    requestedByUserId: FieldOutputTypes['public']['ReportRecord']['requestedByUserId'];
+    status: FieldOutputTypes['public']['ReportRecord']['status'];
+    title: FieldOutputTypes['public']['ReportRecord']['title'];
+    learner: public_LearnerProfile;
+    readonly [RelationKeys]?: 'learner';
+  };
+  export type public_RoadmapStage = {
+    activityKey: FieldOutputTypes['public']['RoadmapStage']['activityKey'];
+    createdAt: FieldOutputTypes['public']['RoadmapStage']['createdAt'];
+    id: FieldOutputTypes['public']['RoadmapStage']['id'];
+    learnerId: FieldOutputTypes['public']['RoadmapStage']['learnerId'];
+    note: FieldOutputTypes['public']['RoadmapStage']['note'];
+    objectiveKey: FieldOutputTypes['public']['RoadmapStage']['objectiveKey'];
+    stage: FieldOutputTypes['public']['RoadmapStage']['stage'];
+    status: FieldOutputTypes['public']['RoadmapStage']['status'];
+    updatedAt: FieldOutputTypes['public']['RoadmapStage']['updatedAt'];
+    learner: public_LearnerProfile;
+    readonly [RelationKeys]?: 'learner';
+  };
+  export type public_SessionPlan = {
+    agenda: FieldOutputTypes['public']['SessionPlan']['agenda'];
+    checklist: FieldOutputTypes['public']['SessionPlan']['checklist'];
+    createdAt: FieldOutputTypes['public']['SessionPlan']['createdAt'];
+    id: FieldOutputTypes['public']['SessionPlan']['id'];
+    learnerId: FieldOutputTypes['public']['SessionPlan']['learnerId'];
+    materials: FieldOutputTypes['public']['SessionPlan']['materials'];
+    reflection: FieldOutputTypes['public']['SessionPlan']['reflection'];
+    startsAt: FieldOutputTypes['public']['SessionPlan']['startsAt'];
+    teacherId: FieldOutputTypes['public']['SessionPlan']['teacherId'];
+    title: FieldOutputTypes['public']['SessionPlan']['title'];
+    updatedAt: FieldOutputTypes['public']['SessionPlan']['updatedAt'];
+    learner: public_LearnerProfile | null;
+    teacher: public_TeacherProfile;
+    readonly [RelationKeys]?: 'learner' | 'teacher';
+  };
+  export type public_Skill = {
+    domainId: FieldOutputTypes['public']['Skill']['domainId'];
+    id: FieldOutputTypes['public']['Skill']['id'];
+    key: FieldOutputTypes['public']['Skill']['key'];
+    title: FieldOutputTypes['public']['Skill']['title'];
+    domain: public_LearningDomain;
+    objectives: public_LearningObjective[];
+    readonly [RelationKeys]?: 'domain' | 'objectives';
+  };
+  export type public_SyncEvent = {
+    createdAt: FieldOutputTypes['public']['SyncEvent']['createdAt'];
+    id: FieldOutputTypes['public']['SyncEvent']['id'];
+    kind: FieldOutputTypes['public']['SyncEvent']['kind'];
+    payload: FieldOutputTypes['public']['SyncEvent']['payload'];
+    userId: FieldOutputTypes['public']['SyncEvent']['userId'];
+    user: public_User;
+    readonly [RelationKeys]?: 'user';
   };
   export type public_TeacherLearner = {
     createdAt: FieldOutputTypes['public']['TeacherLearner']['createdAt'];
@@ -568,9 +736,11 @@ export namespace Models {
     id: FieldOutputTypes['public']['TeacherProfile']['id'];
     updatedAt: FieldOutputTypes['public']['TeacherProfile']['updatedAt'];
     userId: FieldOutputTypes['public']['TeacherProfile']['userId'];
+    activityTemplates: public_ActivityTemplate[];
     learnerLinks: public_TeacherLearner[];
+    sessionPlans: public_SessionPlan[];
     user: public_User;
-    readonly [RelationKeys]?: 'learnerLinks' | 'user';
+    readonly [RelationKeys]?: 'activityTemplates' | 'learnerLinks' | 'sessionPlans' | 'user';
   };
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
@@ -580,29 +750,52 @@ export namespace Models {
     passwordHash: FieldOutputTypes['public']['User']['passwordHash'];
     role: FieldOutputTypes['public']['User']['role'];
     updatedAt: FieldOutputTypes['public']['User']['updatedAt'];
+    auditEvents: public_AuditEvent[];
     createdConsents: public_ConsentRecord[];
     learnerProfile: public_LearnerProfile | null;
+    notifications: public_Notification[];
     parentProfile: public_ParentProfile | null;
+    syncEvents: public_SyncEvent[];
     teacherProfile: public_TeacherProfile | null;
     readonly [RelationKeys]?:
-      'createdConsents' | 'learnerProfile' | 'parentProfile' | 'teacherProfile';
+      | 'auditEvents'
+      | 'createdConsents'
+      | 'learnerProfile'
+      | 'notifications'
+      | 'parentProfile'
+      | 'syncEvents'
+      | 'teacherProfile';
   };
 }
 
 export declare const models: {
   public: {
     ActivityAssignment: Models.public_ActivityAssignment;
+    ActivityTemplate: Models.public_ActivityTemplate;
     AiInsight: Models.public_AiInsight;
+    AuditEvent: Models.public_AuditEvent;
     ConsentRecord: Models.public_ConsentRecord;
     GamificationRecord: Models.public_GamificationRecord;
+    GestureEvent: Models.public_GestureEvent;
+    HomeObservation: Models.public_HomeObservation;
     LearnerProfile: Models.public_LearnerProfile;
     LearningActivityAttempt: Models.public_LearningActivityAttempt;
+    LearningDomain: Models.public_LearningDomain;
+    LearningObjective: Models.public_LearningObjective;
     LearningSession: Models.public_LearningSession;
     MindBodySession: Models.public_MindBodySession;
+    Notification: Models.public_Notification;
     ParentLearner: Models.public_ParentLearner;
     ParentProfile: Models.public_ParentProfile;
     RagChunk: Models.public_RagChunk;
     RagDocument: Models.public_RagDocument;
+    RecommendationDecision: Models.public_RecommendationDecision;
+    RecommendationOutcome: Models.public_RecommendationOutcome;
+    ReportRecord: Models.public_ReportRecord;
+    RoadmapStage: Models.public_RoadmapStage;
+    SessionPlan: Models.public_SessionPlan;
+    Skill: Models.public_Skill;
+    SyncEvent: Models.public_SyncEvent;
     TeacherLearner: Models.public_TeacherLearner;
     TeacherObservation: Models.public_TeacherObservation;
     TeacherProfile: Models.public_TeacherProfile;
@@ -717,6 +910,101 @@ type ContractBase = Omit<
               ];
               foreignKeys: readonly [];
             };
+            readonly ActivityTemplate: {
+              columns: {
+                readonly activityKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly goal: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly spec: {
+                  readonly dataType: 'pg/jsonb';
+                  readonly codecId: 'pg/jsonb@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'DRAFT'>;
+                  };
+                  readonly many: false;
+                };
+                readonly teacherId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'ActivityTemplate_teacherId_idx_bc266660';
+                  readonly prefix: 'ActivityTemplate_teacherId_idx';
+                  readonly columns: readonly ['teacherId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ActivityTemplate_teacherId_status_idx_7aa43bff';
+                  readonly prefix: 'ActivityTemplate_teacherId_status_idx';
+                  readonly columns: readonly ['teacherId', 'status'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ActivityTemplate';
+                    readonly columns: readonly ['teacherId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'TeacherProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly AiInsight: {
               columns: {
                 readonly agent: {
@@ -816,6 +1104,90 @@ type ContractBase = Omit<
                 },
               ];
               foreignKeys: readonly [];
+            };
+            readonly AuditEvent: {
+              columns: {
+                readonly action: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly actorUserId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly entityId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly entityType: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly metadata: {
+                  readonly dataType: 'pg/jsonb';
+                  readonly codecId: 'pg/jsonb@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'AuditEvent_action_createdAt_idx_a6d20b4b';
+                  readonly prefix: 'AuditEvent_action_createdAt_idx';
+                  readonly columns: readonly ['action', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'AuditEvent_actorUserId_createdAt_idx_bdb71afa';
+                  readonly prefix: 'AuditEvent_actorUserId_createdAt_idx';
+                  readonly columns: readonly ['actorUserId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'AuditEvent_actorUserId_idx_96dac96c';
+                  readonly prefix: 'AuditEvent_actorUserId_idx';
+                  readonly columns: readonly ['actorUserId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AuditEvent';
+                    readonly columns: readonly ['actorUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'User';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
             };
             readonly ConsentRecord: {
               columns: {
@@ -1035,6 +1407,204 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly GestureEvent: {
+              columns: {
+                readonly approximate: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
+                  };
+                  readonly many: false;
+                };
+                readonly assistanceCategory: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'unknown'>;
+                  };
+                  readonly many: false;
+                };
+                readonly confidence: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly kind: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly label: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly learnerId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly sessionId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly source: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'manual'>;
+                  };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'GestureEvent_learnerId_createdAt_idx_92a03286';
+                  readonly prefix: 'GestureEvent_learnerId_createdAt_idx';
+                  readonly columns: readonly ['learnerId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'GestureEvent_learnerId_idx_a2f7d5dc';
+                  readonly prefix: 'GestureEvent_learnerId_idx';
+                  readonly columns: readonly ['learnerId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'GestureEvent';
+                    readonly columns: readonly ['learnerId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LearnerProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly HomeObservation: {
+              columns: {
+                readonly assignmentId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly body: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly learnerId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly parentId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'HomeObservation_learnerId_createdAt_idx_92a03286';
+                  readonly prefix: 'HomeObservation_learnerId_createdAt_idx';
+                  readonly columns: readonly ['learnerId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'HomeObservation_learnerId_idx_a2f7d5dc';
+                  readonly prefix: 'HomeObservation_learnerId_idx';
+                  readonly columns: readonly ['learnerId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'HomeObservation_parentId_idx_6a68f597';
+                  readonly prefix: 'HomeObservation_parentId_idx';
+                  readonly columns: readonly ['parentId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'HomeObservation';
+                    readonly columns: readonly ['parentId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ParentProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'HomeObservation';
+                    readonly columns: readonly ['learnerId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LearnerProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly LearnerProfile: {
               columns: {
                 readonly accessibilityConfig: {
@@ -1223,6 +1793,104 @@ type ContractBase = Omit<
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'LearnerProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly LearningDomain: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly key: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly summary: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['key'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly LearningObjective: {
+              columns: {
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly key: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly skillId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly statement: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['skillId', 'key'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'LearningObjective_key_idx_2077e847';
+                  readonly prefix: 'LearningObjective_key_idx';
+                  readonly columns: readonly ['key'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'LearningObjective_skillId_idx_6e19993d';
+                  readonly prefix: 'LearningObjective_skillId_idx';
+                  readonly columns: readonly ['skillId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LearningObjective';
+                    readonly columns: readonly ['skillId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Skill';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -1473,6 +2141,95 @@ type ContractBase = Omit<
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'LearnerProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly Notification: {
+              columns: {
+                readonly body: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly href: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly kind: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'info'>;
+                  };
+                  readonly many: false;
+                };
+                readonly readAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'Notification_userId_createdAt_idx_f726f04a';
+                  readonly prefix: 'Notification_userId_createdAt_idx';
+                  readonly columns: readonly ['userId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'Notification_userId_idx_a489d58a';
+                  readonly prefix: 'Notification_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Notification';
+                    readonly columns: readonly ['userId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'User';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -1798,6 +2555,561 @@ type ContractBase = Omit<
               ];
               foreignKeys: readonly [];
             };
+            readonly RecommendationDecision: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly decision: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly insightId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly note: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly teacherUserId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'RecommendationDecision_insightId_createdAt_idx_8a202327';
+                  readonly prefix: 'RecommendationDecision_insightId_createdAt_idx';
+                  readonly columns: readonly ['insightId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'RecommendationDecision_insightId_idx_744c48b3';
+                  readonly prefix: 'RecommendationDecision_insightId_idx';
+                  readonly columns: readonly ['insightId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'RecommendationDecision';
+                    readonly columns: readonly ['insightId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AiInsight';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly RecommendationOutcome: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly insightId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly learnerId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly summary: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'RecommendationOutcome_insightId_idx_744c48b3';
+                  readonly prefix: 'RecommendationOutcome_insightId_idx';
+                  readonly columns: readonly ['insightId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'RecommendationOutcome_learnerId_createdAt_idx_92a03286';
+                  readonly prefix: 'RecommendationOutcome_learnerId_createdAt_idx';
+                  readonly columns: readonly ['learnerId', 'createdAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'RecommendationOutcome';
+                    readonly columns: readonly ['insightId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AiInsight';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly ReportRecord: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly format: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly learnerId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly requestedByUserId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'READY'>;
+                  };
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'ReportRecord_learnerId_createdAt_idx_92a03286';
+                  readonly prefix: 'ReportRecord_learnerId_createdAt_idx';
+                  readonly columns: readonly ['learnerId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ReportRecord_learnerId_idx_a2f7d5dc';
+                  readonly prefix: 'ReportRecord_learnerId_idx';
+                  readonly columns: readonly ['learnerId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ReportRecord';
+                    readonly columns: readonly ['learnerId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LearnerProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly RoadmapStage: {
+              columns: {
+                readonly activityKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly learnerId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly note: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly objectiveKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly stage: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'OPEN'>;
+                  };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'RoadmapStage_learnerId_idx_a2f7d5dc';
+                  readonly prefix: 'RoadmapStage_learnerId_idx';
+                  readonly columns: readonly ['learnerId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'RoadmapStage_learnerId_objectiveKey_idx_01d55bbc';
+                  readonly prefix: 'RoadmapStage_learnerId_objectiveKey_idx';
+                  readonly columns: readonly ['learnerId', 'objectiveKey'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'RoadmapStage';
+                    readonly columns: readonly ['learnerId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LearnerProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly SessionPlan: {
+              columns: {
+                readonly agenda: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly checklist: {
+                  readonly dataType: 'pg/jsonb';
+                  readonly codecId: 'pg/jsonb@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly learnerId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly materials: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly reflection: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly startsAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly teacherId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'SessionPlan_learnerId_idx_a2f7d5dc';
+                  readonly prefix: 'SessionPlan_learnerId_idx';
+                  readonly columns: readonly ['learnerId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'SessionPlan_teacherId_idx_bc266660';
+                  readonly prefix: 'SessionPlan_teacherId_idx';
+                  readonly columns: readonly ['teacherId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'SessionPlan_teacherId_startsAt_idx_0a325019';
+                  readonly prefix: 'SessionPlan_teacherId_startsAt_idx';
+                  readonly columns: readonly ['teacherId', 'startsAt'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'SessionPlan';
+                    readonly columns: readonly ['teacherId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'TeacherProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'SessionPlan';
+                    readonly columns: readonly ['learnerId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LearnerProfile';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly Skill: {
+              columns: {
+                readonly domainId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly key: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['domainId', 'key'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'Skill_domainId_idx_20643a34';
+                  readonly prefix: 'Skill_domainId_idx';
+                  readonly columns: readonly ['domainId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Skill';
+                    readonly columns: readonly ['domainId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LearningDomain';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly SyncEvent: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly kind: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly payload: {
+                  readonly dataType: 'pg/jsonb';
+                  readonly codecId: 'pg/jsonb@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'SyncEvent_userId_createdAt_idx_f726f04a';
+                  readonly prefix: 'SyncEvent_userId_createdAt_idx';
+                  readonly columns: readonly ['userId', 'createdAt'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'SyncEvent_userId_idx_a489d58a';
+                  readonly prefix: 'SyncEvent_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'SyncEvent';
+                    readonly columns: readonly ['userId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'User';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly TeacherLearner: {
               columns: {
                 readonly createdAt: {
@@ -2103,7 +3415,15 @@ type ContractBase = Omit<
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'ActivityAssignment';
     };
+    readonly ActivityTemplate: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ActivityTemplate';
+    };
     readonly AiInsight: { readonly namespace: 'public' & NamespaceId; readonly model: 'AiInsight' };
+    readonly AuditEvent: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'AuditEvent';
+    };
     readonly ConsentRecord: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'ConsentRecord';
@@ -2111,6 +3431,14 @@ type ContractBase = Omit<
     readonly GamificationRecord: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'GamificationRecord';
+    };
+    readonly GestureEvent: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'GestureEvent';
+    };
+    readonly HomeObservation: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'HomeObservation';
     };
     readonly LearnerProfile: {
       readonly namespace: 'public' & NamespaceId;
@@ -2120,6 +3448,14 @@ type ContractBase = Omit<
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'LearningActivityAttempt';
     };
+    readonly LearningDomain: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'LearningDomain';
+    };
+    readonly LearningObjective: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'LearningObjective';
+    };
     readonly LearningSession: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'LearningSession';
@@ -2127,6 +3463,10 @@ type ContractBase = Omit<
     readonly MindBodySession: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'MindBodySession';
+    };
+    readonly Notification: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Notification';
     };
     readonly ParentLearner: {
       readonly namespace: 'public' & NamespaceId;
@@ -2141,6 +3481,28 @@ type ContractBase = Omit<
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'RagDocument';
     };
+    readonly RecommendationDecision: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'RecommendationDecision';
+    };
+    readonly RecommendationOutcome: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'RecommendationOutcome';
+    };
+    readonly ReportRecord: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ReportRecord';
+    };
+    readonly RoadmapStage: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'RoadmapStage';
+    };
+    readonly SessionPlan: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'SessionPlan';
+    };
+    readonly Skill: { readonly namespace: 'public' & NamespaceId; readonly model: 'Skill' };
+    readonly SyncEvent: { readonly namespace: 'public' & NamespaceId; readonly model: 'SyncEvent' };
     readonly TeacherLearner: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'TeacherLearner';
@@ -2232,6 +3594,83 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly ActivityTemplate: {
+            readonly fields: {
+              readonly activityKey: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly goal: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly spec: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/jsonb@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly teacherId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly teacher: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'TeacherProfile';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['teacherId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ActivityTemplate';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly activityKey: { readonly column: 'activityKey' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly goal: { readonly column: 'goal' };
+                readonly id: { readonly column: 'id' };
+                readonly spec: { readonly column: 'spec' };
+                readonly status: { readonly column: 'status' };
+                readonly teacherId: { readonly column: 'teacherId' };
+                readonly title: { readonly column: 'title' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
           readonly AiInsight: {
             readonly fields: {
               readonly agent: {
@@ -2295,7 +3734,30 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly decisions: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'RecommendationDecision';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['insightId'];
+                };
+              };
+              readonly outcomes: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'RecommendationOutcome';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['insightId'];
+                };
+              };
+            };
             readonly storage: {
               readonly table: 'AiInsight';
               readonly namespaceId: 'public';
@@ -2313,6 +3775,66 @@ type ContractBase = Omit<
                 readonly reviewedAt: { readonly column: 'reviewedAt' };
                 readonly reviewedByUserId: { readonly column: 'reviewedByUserId' };
                 readonly status: { readonly column: 'status' };
+              };
+            };
+          };
+          readonly AuditEvent: {
+            readonly fields: {
+              readonly action: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly actorUserId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly entityId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly entityType: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly metadata: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/jsonb@1' };
+              };
+            };
+            readonly relations: {
+              readonly actor: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['actorUserId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'AuditEvent';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly action: { readonly column: 'action' };
+                readonly actorUserId: { readonly column: 'actorUserId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly entityId: { readonly column: 'entityId' };
+                readonly entityType: { readonly column: 'entityType' };
+                readonly id: { readonly column: 'id' };
+                readonly metadata: { readonly column: 'metadata' };
               };
             };
           };
@@ -2488,6 +4010,154 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly GestureEvent: {
+            readonly fields: {
+              readonly approximate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly assistanceCategory: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly confidence: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly kind: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly label: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly learnerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly sessionId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly source: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly learner: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LearnerProfile';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['learnerId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'GestureEvent';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly approximate: { readonly column: 'approximate' };
+                readonly assistanceCategory: { readonly column: 'assistanceCategory' };
+                readonly confidence: { readonly column: 'confidence' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly kind: { readonly column: 'kind' };
+                readonly label: { readonly column: 'label' };
+                readonly learnerId: { readonly column: 'learnerId' };
+                readonly sessionId: { readonly column: 'sessionId' };
+                readonly source: { readonly column: 'source' };
+              };
+            };
+          };
+          readonly HomeObservation: {
+            readonly fields: {
+              readonly assignmentId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly body: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly learnerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly parentId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly learner: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LearnerProfile';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['learnerId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly parent: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ParentProfile';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['parentId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'HomeObservation';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly assignmentId: { readonly column: 'assignmentId' };
+                readonly body: { readonly column: 'body' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly learnerId: { readonly column: 'learnerId' };
+                readonly parentId: { readonly column: 'parentId' };
+              };
+            };
+          };
           readonly LearnerProfile: {
             readonly fields: {
               readonly accessibilityConfig: {
@@ -2566,6 +4236,28 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['learnerId'];
                 };
               };
+              readonly gestureEvents: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'GestureEvent';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['learnerId'];
+                };
+              };
+              readonly homeObservations: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'HomeObservation';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['learnerId'];
+                };
+              };
               readonly learningSessions: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -2592,6 +4284,39 @@ type ContractBase = Omit<
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
                   readonly model: 'ParentLearner';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['learnerId'];
+                };
+              };
+              readonly reportRecords: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ReportRecord';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['learnerId'];
+                };
+              };
+              readonly roadmapStages: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'RoadmapStage';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['learnerId'];
+                };
+              };
+              readonly sessionPlans: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'SessionPlan';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -2718,6 +4443,102 @@ type ContractBase = Omit<
                 readonly responseAttempts: { readonly column: 'responseAttempts' };
                 readonly startedAt: { readonly column: 'startedAt' };
                 readonly totalItems: { readonly column: 'totalItems' };
+              };
+            };
+          };
+          readonly LearningDomain: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly key: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly summary: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly skills: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Skill';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['domainId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'LearningDomain';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly key: { readonly column: 'key' };
+                readonly summary: { readonly column: 'summary' };
+                readonly title: { readonly column: 'title' };
+              };
+            };
+          };
+          readonly LearningObjective: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly key: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly skillId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly statement: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly skill: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Skill';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['skillId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'LearningObjective';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly id: { readonly column: 'id' };
+                readonly key: { readonly column: 'key' };
+                readonly skillId: { readonly column: 'skillId' };
+                readonly statement: { readonly column: 'statement' };
               };
             };
           };
@@ -2904,6 +4725,75 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly Notification: {
+            readonly fields: {
+              readonly body: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly href: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly kind: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly readAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'Notification';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly body: { readonly column: 'body' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly href: { readonly column: 'href' };
+                readonly id: { readonly column: 'id' };
+                readonly kind: { readonly column: 'kind' };
+                readonly readAt: { readonly column: 'readAt' };
+                readonly title: { readonly column: 'title' };
+                readonly userId: { readonly column: 'userId' };
+              };
+            };
+          };
           readonly ParentLearner: {
             readonly fields: {
               readonly createdAt: {
@@ -3010,6 +4900,17 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly homeObservations: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'HomeObservation';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['parentId'];
+                };
+              };
               readonly learnerLinks: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -3177,6 +5078,465 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly RecommendationDecision: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly decision: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly insightId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly note: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly teacherUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly insight: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AiInsight';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['insightId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'RecommendationDecision';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly decision: { readonly column: 'decision' };
+                readonly id: { readonly column: 'id' };
+                readonly insightId: { readonly column: 'insightId' };
+                readonly note: { readonly column: 'note' };
+                readonly teacherUserId: { readonly column: 'teacherUserId' };
+              };
+            };
+          };
+          readonly RecommendationOutcome: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly insightId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly learnerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly summary: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly insight: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AiInsight';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['insightId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'RecommendationOutcome';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly insightId: { readonly column: 'insightId' };
+                readonly learnerId: { readonly column: 'learnerId' };
+                readonly summary: { readonly column: 'summary' };
+              };
+            };
+          };
+          readonly ReportRecord: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly format: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly learnerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly requestedByUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly learner: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LearnerProfile';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['learnerId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ReportRecord';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly format: { readonly column: 'format' };
+                readonly id: { readonly column: 'id' };
+                readonly learnerId: { readonly column: 'learnerId' };
+                readonly requestedByUserId: { readonly column: 'requestedByUserId' };
+                readonly status: { readonly column: 'status' };
+                readonly title: { readonly column: 'title' };
+              };
+            };
+          };
+          readonly RoadmapStage: {
+            readonly fields: {
+              readonly activityKey: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly learnerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly note: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly objectiveKey: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly stage: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly learner: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LearnerProfile';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['learnerId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'RoadmapStage';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly activityKey: { readonly column: 'activityKey' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly learnerId: { readonly column: 'learnerId' };
+                readonly note: { readonly column: 'note' };
+                readonly objectiveKey: { readonly column: 'objectiveKey' };
+                readonly stage: { readonly column: 'stage' };
+                readonly status: { readonly column: 'status' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly SessionPlan: {
+            readonly fields: {
+              readonly agenda: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly checklist: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/jsonb@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly learnerId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly materials: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reflection: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly startsAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly teacherId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly learner: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LearnerProfile';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['learnerId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly teacher: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'TeacherProfile';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['teacherId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'SessionPlan';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly agenda: { readonly column: 'agenda' };
+                readonly checklist: { readonly column: 'checklist' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly learnerId: { readonly column: 'learnerId' };
+                readonly materials: { readonly column: 'materials' };
+                readonly reflection: { readonly column: 'reflection' };
+                readonly startsAt: { readonly column: 'startsAt' };
+                readonly teacherId: { readonly column: 'teacherId' };
+                readonly title: { readonly column: 'title' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly Skill: {
+            readonly fields: {
+              readonly domainId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly key: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly domain: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LearningDomain';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['domainId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly objectives: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LearningObjective';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['skillId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'Skill';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly domainId: { readonly column: 'domainId' };
+                readonly id: { readonly column: 'id' };
+                readonly key: { readonly column: 'key' };
+                readonly title: { readonly column: 'title' };
+              };
+            };
+          };
+          readonly SyncEvent: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly kind: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly payload: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/jsonb@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'SyncEvent';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly kind: { readonly column: 'kind' };
+                readonly payload: { readonly column: 'payload' };
+                readonly userId: { readonly column: 'userId' };
+              };
+            };
+          };
           readonly TeacherLearner: {
             readonly fields: {
               readonly createdAt: {
@@ -3333,10 +5693,32 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly activityTemplates: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ActivityTemplate';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['teacherId'];
+                };
+              };
               readonly learnerLinks: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
                   readonly model: 'TeacherLearner';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['teacherId'];
+                };
+              };
+              readonly sessionPlans: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'SessionPlan';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -3406,6 +5788,17 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly auditEvents: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AuditEvent';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['actorUserId'];
+                };
+              };
               readonly createdConsents: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -3429,6 +5822,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['userId'];
                 };
               };
+              readonly notifications: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Notification';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
               readonly parentProfile: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -3436,6 +5840,17 @@ type ContractBase = Omit<
                 };
                 readonly cardinality: '1:1';
                 readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly syncEvents: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'SyncEvent';
+                };
+                readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['userId'];
@@ -3594,6 +6009,43 @@ type ContractBase = Omit<
             readonly params: { readonly precision: 3 };
           };
           readonly ref: {
+            readonly entry: 'ActivityTemplate';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'ActivityTemplate';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'ActivityTemplate';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
             readonly entry: 'AiInsight';
             readonly field: 'createdAt';
             readonly namespace: 'public';
@@ -3603,6 +6055,26 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'AiInsight';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'AuditEvent';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'AuditEvent';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -3671,6 +6143,46 @@ type ContractBase = Omit<
             readonly params: { readonly precision: 3 };
           };
           readonly ref: {
+            readonly entry: 'GestureEvent';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'GestureEvent';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'HomeObservation';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'HomeObservation';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
             readonly entry: 'LearnerProfile';
             readonly field: 'createdAt';
             readonly namespace: 'public';
@@ -3710,6 +6222,34 @@ type ContractBase = Omit<
           };
         },
         {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'LearningDomain';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'LearningDomain';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'LearningObjective';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'LearningSession';
@@ -3732,6 +6272,26 @@ type ContractBase = Omit<
             readonly params: { readonly precision: 3 };
           };
           readonly ref: {
+            readonly entry: 'Notification';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Notification';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
             readonly entry: 'ParentLearner';
             readonly field: 'createdAt';
             readonly namespace: 'public';
@@ -3853,6 +6413,168 @@ type ContractBase = Omit<
           readonly ref: {
             readonly entry: 'RagDocument';
             readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'RecommendationDecision';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'RecommendationDecision';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'RecommendationOutcome';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'RecommendationOutcome';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'ReportRecord';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'ReportRecord';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'RoadmapStage';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'RoadmapStage';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'RoadmapStage';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'SessionPlan';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'SessionPlan';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'SessionPlan';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Skill';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'SyncEvent';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'SyncEvent';
+            readonly field: 'id';
             readonly namespace: 'public';
           };
         },

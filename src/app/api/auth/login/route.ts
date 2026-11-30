@@ -4,6 +4,8 @@ import { db } from '@/prisma/db';
 import { verifyPassword } from '@/lib/password';
 import { loginSchema } from '@/lib/auth-validation';
 import { createSession } from '@/lib/session';
+import { clientKey, rateLimit } from '@/lib/security/rate-limit';
+import { safePlatform, writeAudit } from '@/lib/server/platform';
 
 const userSchema = z.object({
   id: z.string(),
@@ -14,6 +16,10 @@ const userSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const limit = rateLimit(clientKey(request, 'login'), 8, 15 * 60 * 1000);
+  if (!limit.ok) {
+    return NextResponse.json({ error: 'Too many sign-in attempts. Wait a moment and try again.' }, { status: 429, headers: { 'Retry-After': String(limit.retryAfter) } });
+  }
   try {
     const body: unknown = await request.json();
     const validation = loginSchema.safeParse(body);
@@ -56,6 +62,7 @@ export async function POST(request: Request) {
     }
 
     await createSession(parsed.data.id, parsed.data.role);
+    await safePlatform(() => writeAudit({ actorUserId: parsed.data.id, action: 'auth.login', entityType: 'User', entityId: parsed.data.id, metadata: { role: parsed.data.role } }));
 
     return NextResponse.json({
       success: true,

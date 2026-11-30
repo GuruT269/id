@@ -16,7 +16,7 @@ export type ActivityDefinition = {
   version: string;
   difficulty: number;
   totalItems?: number;
-  experience?: 'choice' | 'story' | 'experiment' | 'sorting' | 'scenario' | 'creative' | 'explore' | 'build' | 'simulate' | 'move';
+  experience?: 'choice' | 'story' | 'experiment' | 'sorting' | 'scenario' | 'creative' | 'explore' | 'build' | 'simulate' | 'move' | 'sequence';
   items: ActivityItem[];
 };
 
@@ -85,7 +85,27 @@ export const activities: ActivityDefinition[] = [
 ];
 
 activities.push({ key: 'pattern-builder', title: 'Build a Garden Path', category: 'Building and patterns', objective: 'Arrange pieces to make a repeating path.', instructions: 'Choose a tile, then tap a space to place it. You can also drag tiles. Try your own pattern.', version: '1.0', difficulty: 1, experience: 'build', totalItems: 6, items: [] });
-activities.push({ key: 'rhythm-studio', title: 'Garden Rhythm Studio', category: 'Movement and rhythm', objective: 'Listen, watch and repeat a gentle rhythm.', instructions: 'Watch the light pulses and tap the large pad to make a rhythm. No camera is used.', version: '1.0', difficulty: 1, experience: 'move', totalItems: 8, items: [] });
+activities.push({ key: 'rhythm-studio', title: 'Rhythm Studio', category: 'Creative studio', objective: 'Listen, watch and repeat a gentle rhythm.', instructions: 'Watch the light pulses and tap the large pad to make a rhythm. No camera is used.', version: '1.0', difficulty: 1, experience: 'move', totalItems: 8, items: [] });
+activities.push({
+  key: 'greeting-circle', title: 'Hello, Neighbour', category: 'Social understanding', objective: 'Choose a kind way to greet someone and notice how they might feel.', instructions: 'Read the small scene. Choose a response. There is no timer.', version: '1.0', difficulty: 1, experience: 'scenario',
+  items: [
+    { scene: 'A classmate waves at you in the morning.', prompt: 'What could you do?', answer: 'Wave and say hello', options: ['Wave and say hello', 'Turn away without a word', 'Shout their name very loudly'] },
+    { scene: 'Your friend looks quiet and is sitting alone.', prompt: 'What is a gentle choice?', answer: 'Ask if they want company', options: ['Ask if they want company', 'Laugh at them', 'Take their things'] },
+    { scene: 'Someone says “thank you” after you help.', prompt: 'What can you say back?', answer: 'You are welcome', options: ['You are welcome', 'Go away', 'Nothing, and walk off'] },
+  ],
+});
+activities.push({
+  key: 'device-care', title: 'Device Care', category: 'Digital discovery', objective: 'Practise safe, calm choices when using a shared device.', instructions: 'Choose a careful next step. A trusted adult can help.', version: '1.0', difficulty: 1, experience: 'scenario',
+  items: [
+    { scene: 'A message from someone you do not know asks for your photo.', prompt: 'What should you do?', answer: 'Tell a trusted adult and do not send it', options: ['Tell a trusted adult and do not send it', 'Send the photo', 'Reply with your address'] },
+    { scene: 'The tablet is getting hot and you feel unsure.', prompt: 'What is a safe step?', answer: 'Stop and ask for help', options: ['Stop and ask for help', 'Hide the tablet', 'Keep tapping faster'] },
+    { scene: 'You want a break from the screen.', prompt: 'What can you do?', answer: 'Pause and do something away from the screen', options: ['Pause and do something away from the screen', 'Turn the sound as high as it goes', 'Ignore a tired feeling'] },
+  ],
+});
+activities.push({
+  key: 'handwash-sequence', title: 'Handwashing Order', category: 'Everyday independence', objective: 'Place familiar handwashing steps in a useful order.', instructions: 'Tap the steps in the order you would wash your hands. You can reset and try again.', version: '1.0', difficulty: 1, experience: 'sequence',
+  items: [{ prompt: 'Order the handwashing steps.', answer: 'Wet hands|Add soap|Rub hands|Rinse|Dry', options: ['Wet hands', 'Add soap', 'Rub hands', 'Rinse', 'Dry'] }],
+});
 
 export function getActivity(key: string) {
   return activities.find((activity) => activity.key === key) ?? null;

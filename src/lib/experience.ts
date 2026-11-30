@@ -5,18 +5,36 @@ export type LearnerPreferences = {
   soundEnabled: boolean;
   reducedMotion: boolean;
   highContrast: boolean;
+  sensoryFriendly: boolean;
   textSize: 'standard' | 'large' | 'largest';
   favoriteCharacter: string;
   environment: string;
+  language: 'en' | 'kn';
+  tts: boolean;
+  speechInput: boolean;
+  theme: 'kindred-night' | 'kindred-dawn';
+  interests: string;
+  goals: string;
+  onboardingComplete: boolean;
+  wellbeingEnabled: boolean;
 };
 
 export const defaultPreferences: LearnerPreferences = {
   soundEnabled: true,
   reducedMotion: false,
   highContrast: false,
+  sensoryFriendly: false,
   textSize: 'standard',
-  favoriteCharacter: 'none',
-  environment: 'discovery-garden',
+  favoriteCharacter: 'kite',
+  environment: 'kindred-sky',
+  language: 'en',
+  tts: false,
+  speechInput: false,
+  theme: 'kindred-night',
+  interests: '',
+  goals: '',
+  onboardingComplete: false,
+  wellbeingEnabled: true,
 };
 
 export const experienceProfiles: Record<AgeBand, {
@@ -29,17 +47,17 @@ export const experienceProfiles: Record<AgeBand, {
   character: string;
   prompt: string;
 }> = {
-  early: { name: 'Early Discovery', range: '2–5', environment: 'Discovery Garden', description: 'Big pictures, simple choices and gentle cause-and-effect play.', navStyle: 'large', activityStyle: 'sensory', character: '🦊', prompt: 'Pick a picture to explore' },
-  adventure: { name: 'Adventure Explorer', range: '6–9', environment: 'Adventure Islands', description: 'Follow a bright trail, collect discoveries and try a short quest.', navStyle: 'map', activityStyle: 'quests', character: '🧭', prompt: 'Choose your next quest' },
-  creative: { name: 'Creative Explorer', range: '10–13', environment: 'Innovation City', description: 'Build, experiment and solve mysteries in your own creative studio.', navStyle: 'studio', activityStyle: 'projects', character: '🔬', prompt: 'Open a project or experiment' },
-  independent: { name: 'Independent Explorer', range: '14+', environment: 'Future Lab', description: 'Practice useful real-world skills through independent missions.', navStyle: 'compact', activityStyle: 'missions', character: '◈', prompt: 'Choose a practical mission' },
+  early: { name: 'Early Discovery', range: '2–5', environment: 'Kindred Sky', description: 'Large pictures, one choice at a time, and a calm companion nearby. This is a presentation style, not a label of ability.', navStyle: 'large', activityStyle: 'sensory', character: 'kite', prompt: 'Tap a world to look inside' },
+  adventure: { name: 'Adventure Explorer', range: '6–9', environment: 'Kindred Sky', description: 'A moving sky map, short journeys, and room to try again. This is a presentation style, not a label of ability.', navStyle: 'map', activityStyle: 'quests', character: 'mira', prompt: 'Choose a destination' },
+  creative: { name: 'Creative Explorer', range: '10–13', environment: 'Kindred Sky', description: 'Studios for making, mixing, and telling. This is a presentation style, not a label of ability.', navStyle: 'studio', activityStyle: 'projects', character: 'mira', prompt: 'Open a studio or a world' },
+  independent: { name: 'Independent Explorer', range: '14+', environment: 'Kindred Sky', description: 'The same sky, with quieter motion and practical journeys. This is a presentation style, not a label of ability.', navStyle: 'compact', activityStyle: 'missions', character: 'bram', prompt: 'Choose what you want to practise' },
 };
 
 export const environmentOptions = [
-  { key: 'discovery-garden', label: 'Discovery Garden', icon: '🌱' },
-  { key: 'adventure-islands', label: 'Adventure Islands', icon: '🏝️' },
-  { key: 'innovation-city', label: 'Innovation City', icon: '🔬' },
-  { key: 'future-lab', label: 'Future Lab', icon: '🌌' },
+  { key: 'kindred-sky', label: 'Kindred Sky', icon: '✦' },
+  { key: 'quiet-tide', label: 'Quiet Tide', icon: '◌' },
+  { key: 'lantern-borough', label: 'Lantern Borough', icon: '◈' },
+  { key: 'orbit-lab', label: 'Orbit Laboratory', icon: '◎' },
 ];
 
 export function isAgeBand(value: unknown): value is AgeBand {
@@ -71,12 +89,22 @@ export function resolveAgeBand(config: unknown, dateOfBirth?: unknown): AgeBand 
 export function resolvePreferences(config: unknown): LearnerPreferences {
   const saved = readAccessibilityConfig(config);
   const nested = saved.preferences && typeof saved.preferences === 'object' ? saved.preferences as Record<string, unknown> : {};
+  const textSize = nested.textSize === 'large' || nested.textSize === 'largest' ? nested.textSize : 'standard';
   return {
     soundEnabled: typeof nested.soundEnabled === 'boolean' ? nested.soundEnabled : defaultPreferences.soundEnabled,
     reducedMotion: typeof nested.reducedMotion === 'boolean' ? nested.reducedMotion : defaultPreferences.reducedMotion,
     highContrast: typeof nested.highContrast === 'boolean' ? nested.highContrast : defaultPreferences.highContrast,
-    textSize: nested.textSize === 'large' || nested.textSize === 'largest' ? nested.textSize : 'standard',
+    sensoryFriendly: typeof nested.sensoryFriendly === 'boolean' ? nested.sensoryFriendly : defaultPreferences.sensoryFriendly,
+    textSize,
     favoriteCharacter: typeof nested.favoriteCharacter === 'string' ? nested.favoriteCharacter : defaultPreferences.favoriteCharacter,
     environment: typeof nested.environment === 'string' ? nested.environment : defaultPreferences.environment,
+    language: nested.language === 'kn' ? 'kn' : 'en',
+    tts: typeof nested.tts === 'boolean' ? nested.tts : defaultPreferences.tts,
+    speechInput: typeof nested.speechInput === 'boolean' ? nested.speechInput : defaultPreferences.speechInput,
+    theme: nested.theme === 'kindred-dawn' ? 'kindred-dawn' : 'kindred-night',
+    interests: typeof nested.interests === 'string' ? nested.interests : '',
+    goals: typeof nested.goals === 'string' ? nested.goals : '',
+    onboardingComplete: nested.onboardingComplete === true,
+    wellbeingEnabled: nested.wellbeingEnabled === false ? false : true,
   };
 }

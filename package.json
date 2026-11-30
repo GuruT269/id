@@ -7,6 +7,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
     "contract:emit": "prisma contract emit"
   },
   "dependencies": {
@@ -14,6 +16,7 @@
     "@prisma/orm-postgres": "^8.0.0-rc.24",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
+    "framer-motion": "^14.14.0",
     "jose": "^6.2.18",
     "lucide-react": "^1.77.0",
     "next": "16.4.6",

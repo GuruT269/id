@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { db } from '@/prisma/db';
 import { ensureLearnerLink, getProfileId, requireRole, rows } from '@/lib/server/roles';
+import { notifyUser, safePlatform, writeSync } from '@/lib/server/platform';
 
 const schema = z.object({ learnerId: z.string().uuid(), activityKey: z.string().min(2).max(80), objective: z.string().trim().min(3).max(240), dueAt: z.string().datetime().optional() });
 
@@ -20,6 +21,13 @@ export async function POST(request: Request) {
       activityKey: parsed.data.activityKey, objective: parsed.data.objective,
       dueAt: parsed.data.dueAt ? new Date(parsed.data.dueAt) : null, status: 'ASSIGNED',
     }]).build()));
+    const learner = (await rows(db.sql.public.LearnerProfile.select('id', 'userId', 'displayName').where(({ id }, { eq }) => eq(id, parsed.data.learnerId)).build()))[0];
+    if (learner?.userId) {
+      await safePlatform(async () => {
+        await notifyUser(String(learner.userId), { title: 'A new activity is ready', body: parsed.data.objective, href: `/learner/activities/${parsed.data.activityKey}`, kind: 'assignment' });
+        await writeSync(String(learner.userId), 'assignment.created', { activityKey: parsed.data.activityKey });
+      });
+    }
     return NextResponse.json({ assigned: true }, { status: 201 });
   } catch { return NextResponse.json({ error: 'Unable to assign this activity.' }, { status: 503 }); }
 }
@@ -27,7 +35,7 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const auth = await requireRole('TEACHER');
   if (!auth.ok) return auth.response;
-  const schemaUpdate = z.object({ id: z.string().uuid(), feedback: z.string().trim().max(1200).default('Reviewed by teacher.'), status: z.enum(['REVIEWED', 'APPROVED_FOR_PARENT', 'ASSIGNED']) });
+  const schemaUpdate = z.object({ id: z.string().uuid(), feedback: z.string().trim().max(1200).default('Reviewed by teacher.'), status: z.enum(['DRAFT', 'ASSIGNED', 'STARTED', 'IN_PROGRESS', 'COMPLETED_PENDING_REVIEW', 'REVIEWED', 'APPROVED_FOR_PARENT', 'CANCELLED']) });
   const parsed = schemaUpdate.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'Invalid review details.' }, { status: 400 });
   try {

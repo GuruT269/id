@@ -1,34 +1,61 @@
-# SAMANVAYA — NCET Adaptive Learning Platform
+# SAMANVAYA — NCET
 
-SAMANVAYA is an accessible learning platform with three role-specific experiences: learner, teacher and parent. It uses Next.js, PostgreSQL and the existing Prisma 8 contract workflow.
+SAMANVAYA is the Nagarjuna College of Engineering and Technology learning platform for learners, teachers and families. One database holds identity, consent and practice. Three apps use it:
 
-## Local setup
+- `/learner` — Kindred Sky, an animated set of learning worlds
+- `/teacher` — Observatory desk
+- `/parent` — Family desk
 
-1. Copy `.env.example` to `.env` and configure `DATABASE_URL` and a random `AUTH_SECRET`.
-2. Apply the existing migration history, including the new additive migration:
+Presentation styles (Early Discovery, Adventure Explorer, Creative Explorer, Independent Explorer) change layout and motion. They are not ability labels.
 
-   ```bash
-   npx prisma db migrate
-   ```
+## Install
 
-3. Run the application with `npm run dev` and open [http://localhost:3000](http://localhost:3000).
+```bash
+npm ci
+cp .env.example .env
+```
 
-Learners can register at `/learner/auth`. Parents can register at `/parent/login`. Teacher registration at `/teacher/login` requires `TEACHER_INVITE_CODE`; an administrator must provide that code. Teachers can link learner and parent accounts from the teacher dashboard. Parents only see teacher-approved progress for linked learners.
+Edit `.env`. You need `DATABASE_URL` and `AUTH_SECRET`. See `.env.example` for AI and camera flags. Do not commit `.env`.
 
-## RAG and AI configuration
+## Database
 
-The three retrieval paths are separate: approved learning content, authorized learner progress, and teacher/parent support. Teachers can index approved activity guidance from the AI assistant. Resource chunks and metadata are stored in PostgreSQL.
+```bash
+npx prisma db migrate
+```
 
-Without AI provider credentials, retrieval uses local lexical ranking and returns grounded source excerpts. To enable semantic embeddings and generated answers, configure `AI_API_KEY`, `AI_BASE_URL`, `AI_EMBEDDING_MODEL` and `AI_CHAT_MODEL` in `.env`. Learner progress analysis stays a local evidence summary by default. To enable model analysis of learner activity records, set `AI_LEARNER_INSIGHTS_ENABLED=true`; a parent must also separately opt into that processing for the linked learner. Progress drafts are visible to teachers for review and appear to parents only after an assigned teacher approves them.
+This applies the existing history plus the additive platform migration. Do not reset the database.
 
-## Learner activities and tracking
+## Develop
 
-The learner app includes ten measurable activities. Each records activity version, objective, responses, correctness, hints, assistance level, completion, duration and an explainable rule-based next step. Stored activity sessions drive learner, teacher and parent summaries. Response time is recorded for session context and is not used as a measure of ability.
+```bash
+npm run dev
+```
 
-## Main routes
+Open [http://localhost:3000](http://localhost:3000).
 
-- Learner: `/learner`, `/learner/activities`, `/learner/progress`, `/learner/rewards`
-- Teacher: `/teacher/dashboard`, `/teacher/learners`, `/teacher/assignments`, `/teacher/analytics`, `/teacher/ai-assistant`
-- Parent: `/parent/dashboard`, `/parent/learners`, `/parent/activities`, `/parent/progress`, `/parent/reports`
+## Check
 
-Exports are authorization-checked CSV files. Browser printing can save dashboards as PDF.
+```bash
+npm run lint
+npm run typecheck
+npm test
+```
+
+## Production
+
+```bash
+npm run build
+npm start
+```
+
+Deployment notes are in [docs/DEPLOY.md](docs/DEPLOY.md). The audit is in [docs/AUDIT.md](docs/AUDIT.md). The feature checklist is in [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
+
+## AI and camera
+
+Without `AI_API_KEY`, assistants return rule-based drafts and say that live inference is off. Learner-data model calls also need `AI_LEARNER_INSIGHTS_ENABLED=true` and a granted `ai_progress_analysis` consent. Parents do not see unapproved drafts.
+
+Camera recognition stays off unless `CV_ENABLED=true`, `CV_MODEL_BASE_URL` is set, and a parent has granted `camera` consent. Manual gesture choices work without a camera. Video is not stored or uploaded.
+
+## Design
+
+Kindred Sky uses Fraunces and Outfit, with Noto Sans Kannada. Learner worlds are Echo Constellation, Moon Archive, Orbit Laboratory, Lantern Borough, Pigment Dock, Firefly Circle and Kind Circuit, plus Quiet Harbor for optional wellbeing. Teacher and parent desks use an ink and brass instrument layout. Motion respects reduced-motion, sensory-friendly mode and high contrast.

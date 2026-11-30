@@ -1,7 +1,7 @@
-import { AgeAdaptiveHome } from '@/components/age-adaptive-home';
+import { SkyHome } from "@/components/learner/sky-home";
 
 export const instant = false;
 
 export default function LearnerDashboard() {
-  return <AgeAdaptiveHome />;
+  return <SkyHome />;
 }
