@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation';
-import { RoleSection } from '@/components/role-section';
+import { ParentApp } from '@/components/studio/parent-app';
 
 export const instant = false;
 
-const allowed = ['learners', 'activities', 'progress', 'reports', 'communication'];
+const allowed = ['learners', 'activities', 'progress', 'messages', 'reports', 'consent', 'settings'];
+
 export default async function ParentSectionPage({ params }: PageProps<'/parent/[section]'>) {
   const { section } = await params;
   if (!allowed.includes(section)) notFound();
-  return <RoleSection role="PARENT" section={section} />;
+  return <ParentApp section={section} />;
 }

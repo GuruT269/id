@@ -1,7 +1,7 @@
-import { AgeAdaptiveHome } from '@/components/age-adaptive-home';
+import { HomeWorld } from '@/components/orbit/home-world';
 
 export const instant = false;
 
 export default function LearnerDashboard() {
-  return <AgeAdaptiveHome />;
+  return <HomeWorld />;
 }

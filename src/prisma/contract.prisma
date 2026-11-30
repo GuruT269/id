@@ -32,6 +32,10 @@ model User {
   parentProfile  ParentProfile?
 
   createdConsents ConsentRecord[] @relation("ConsentRecordedBy")
+  notifications   Notification[]
+  auditEvents     AuditEvent[]      @relation("AuditActor")
+  activitySpecs   ActivitySpec[]
+  sessionPlans    SessionPlan[]
 
   createdAt DateTime @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
@@ -55,6 +59,10 @@ model LearnerProfile {
   learningSessions LearningSession[]
   gamification     GamificationRecord?
   mindBodySessions MindBodySession[]
+  gestureEvents    GestureEvent[]
+  assistanceEvents AssistanceEvent[]
+  homeObservations HomeObservation[]
+  sessionPlans     SessionPlan[]
 
   createdAt DateTime @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
@@ -225,6 +233,9 @@ model AiInsight {
   status          String   @default("DRAFT")
   reviewedByUserId Uuid?
   reviewedAt      DateTime?
+  decision        String?
+  decisionNote    String?
+  outcome         Jsonb?
   createdAt       DateTime @default(now()) @onCreate(now())
 
   @@index([learnerId, status, createdAt])
@@ -286,4 +297,170 @@ model MindBodySession {
   createdAt DateTime @default(now())
 
   @@index([learnerId, createdAt])
+}
+
+model Notification {
+  id        Uuid      @id @onCreate(uuid())
+  userId    Uuid
+  title     String
+  body      String
+  href      String?
+  kind      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now()) @onCreate(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+model AuditEvent {
+  id         Uuid     @id @onCreate(uuid())
+  actorId    Uuid?
+  action     String
+  entityType String
+  entityId   String?
+  detail     Jsonb?
+  createdAt  DateTime @default(now()) @onCreate(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id])
+
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+}
+
+model SyncEvent {
+  id        Uuid     @id @onCreate(uuid())
+  learnerId Uuid?
+  kind      String
+  payload   Jsonb
+  createdAt DateTime @default(now()) @onCreate(now())
+
+  @@index([learnerId, createdAt])
+  @@index([kind, createdAt])
+}
+
+model GestureEvent {
+  id          Uuid     @id @onCreate(uuid())
+  learnerId   Uuid
+  sessionId   Uuid?
+  gesture     String
+  confidence  Float?
+  source      String
+  approximate Boolean  @default(true)
+  createdAt   DateTime @default(now()) @onCreate(now())
+
+  learner LearnerProfile @relation(fields: [learnerId], references: [id])
+
+  @@index([learnerId, createdAt])
+  @@index([source, createdAt])
+}
+
+model AssistanceEvent {
+  id         Uuid     @id @onCreate(uuid())
+  learnerId  Uuid
+  sessionId  Uuid?
+  category   String
+  note       String?
+  source     String
+  createdAt  DateTime @default(now()) @onCreate(now())
+
+  learner LearnerProfile @relation(fields: [learnerId], references: [id])
+
+  @@index([learnerId, createdAt])
+  @@index([sessionId])
+}
+
+model SessionPlan {
+  id            Uuid     @id @onCreate(uuid())
+  teacherUserId Uuid
+  learnerId     Uuid?
+  title         String
+  startsAt      DateTime
+  agenda        String
+  materials     String?
+  checklist     Jsonb?
+  reflection    String?
+  createdAt     DateTime @default(now()) @onCreate(now())
+  updatedAt     temporal.UpdatedAt
+
+  teacher User            @relation(fields: [teacherUserId], references: [id])
+  learner LearnerProfile? @relation(fields: [learnerId], references: [id])
+
+  @@index([teacherUserId, startsAt])
+  @@index([learnerId, startsAt])
+}
+
+model HomeObservation {
+  id           Uuid     @id @onCreate(uuid())
+  parentUserId Uuid
+  learnerId    Uuid
+  assignmentId Uuid?
+  body         String
+  createdAt    DateTime @default(now()) @onCreate(now())
+
+  learner LearnerProfile @relation(fields: [learnerId], references: [id])
+
+  @@index([learnerId, createdAt])
+  @@index([parentUserId, createdAt])
+}
+
+model LearningDomain {
+  id        Uuid     @id @onCreate(uuid())
+  key       String   @unique
+  title     String
+  summary   String
+  createdAt DateTime @default(now()) @onCreate(now())
+
+  skills LearningSkill[]
+
+  @@index([key])
+}
+
+model LearningSkill {
+  id        Uuid     @id @onCreate(uuid())
+  domainId  Uuid
+  key       String
+  title     String
+  createdAt DateTime @default(now()) @onCreate(now())
+
+  domain     LearningDomain      @relation(fields: [domainId], references: [id])
+  objectives LearningObjective[]
+
+  @@unique([domainId, key])
+  @@index([domainId])
+}
+
+model LearningObjective {
+  id        Uuid     @id @onCreate(uuid())
+  skillId   Uuid
+  key       String
+  statement String
+  createdAt DateTime @default(now()) @onCreate(now())
+
+  skill LearningSkill @relation(fields: [skillId], references: [id])
+
+  @@unique([skillId, key])
+  @@index([skillId])
+}
+
+model ActivitySpec {
+  id              Uuid     @id @onCreate(uuid())
+  key             String
+  version         String   @default("1")
+  title           String
+  domainKey       String
+  objective       String
+  interaction     String
+  spec            Jsonb
+  status          String   @default("DRAFT")
+  createdByUserId Uuid
+  createdAt       DateTime @default(now()) @onCreate(now())
+  updatedAt       temporal.UpdatedAt
+
+  createdBy User @relation(fields: [createdByUserId], references: [id])
+
+  @@index([status, domainKey])
+  @@index([key, status])
 }

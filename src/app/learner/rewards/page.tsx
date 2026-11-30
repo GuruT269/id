@@ -1,17 +1,24 @@
-import Link from 'next/link';
-import { db } from '@/prisma/db';
-import { requireLearner } from '@/lib/require-learner';
+'use client';
 
-export default async function LearnerRewardsPage() {
-  const auth = await requireLearner();
-  if (!auth.success) return <main className="learner-library">Sign in to see your rewards.</main>;
-  let record: Record<string, unknown> | null = null;
-  try {
-    const runtime = await db.connect();
-    try { for await (const row of runtime.query(db.sql.public.GamificationRecord.select('id', 'learnerId', 'totalStars', 'activitiesCompleted', 'currentStreak', 'longestStreak', 'badges', 'unlockedCharacters', 'lastActivityAt', 'createdAt', 'updatedAt').where(({ learnerId }, { eq }) => eq(learnerId, auth.learnerId)).build())) record = row as Record<string, unknown>; }
-    finally {
-        // Do not close the shared client; it serves later requests.
-      }
-  } catch { /* Empty reward state until migrations are applied. */ }
-  return <main className="learner-library"><Link href="/learner">← Learning space</Link><span className="section-kicker">CELEBRATE YOUR EFFORT</span><h1>My rewards</h1><p>Stars are earned when you finish learning practice. There are no penalties for trying again.</p><div className="progress-summary"><article><span>Stars earned</span><strong>{Number(record?.totalStars ?? 0)} ⭐</strong></article><article><span>Activities completed</span><strong>{Number(record?.activitiesCompleted ?? 0)}</strong></article></div><section className="panel"><h2>Badges</h2><p>{Array.isArray(record?.badges) && record?.badges.length ? record.badges.join(' · ') : 'Your first badge will appear here after a completed activity.'}</p></section></main>;
+import { useEffect, useState } from 'react';
+
+export default function RewardsPage() {
+  const [data, setData] = useState<Record<string, unknown> | null>(null);
+  useEffect(() => {
+    void fetch('/api/learner/gamification', { cache: 'no-store' }).then(async (response) => {
+      if (response.ok) setData(await response.json());
+    }).catch(() => undefined);
+  }, []);
+  return (
+    <section>
+      <h1>Milestones</h1>
+      <p>Stars celebrate showing up. They do not compare you with anyone else.</p>
+      <div className="ledger">
+        <div><strong>{Number(data?.totalStars ?? 0)}</strong><span>stars</span></div>
+        <div><strong>{Number(data?.activitiesCompleted ?? 0)}</strong><span>activities saved</span></div>
+        <div><strong>{Number(data?.currentStreak ?? 0)}</strong><span>days you returned</span></div>
+      </div>
+      <ul>{Array.isArray(data?.badges) ? data.badges.map((badge) => <li key={String(badge)}>{String(badge)}</li>) : null}</ul>
+    </section>
+  );
 }

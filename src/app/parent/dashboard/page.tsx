@@ -1,2 +1,7 @@
-import { RoleDashboard } from '@/components/role-dashboard';
-export default function ParentDashboard() { return <RoleDashboard role="PARENT" />; }
+import { ParentApp } from '@/components/studio/parent-app';
+
+export const instant = false;
+
+export default function ParentDashboard() {
+  return <ParentApp section="dashboard" />;
+}

@@ -4,6 +4,7 @@ import { db } from '@/prisma/db';
 import { hashPassword } from '@/lib/password';
 import { registerSchema } from '@/lib/auth-validation';
 import { createSession } from '@/lib/session';
+import { rateLimit } from '@/lib/platform/guard';
 
 function isEmailUniqueViolation(error: unknown): boolean {
   let current: unknown = error;
@@ -43,6 +44,10 @@ export async function POST(request: Request) {
     }
 
     const { displayName, email, password, role, invitationCode, ageBand } = validation.data;
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
+    if (!rateLimit(`register:${ip}`, 5, 60 * 60 * 1000).ok) {
+      return NextResponse.json({ error: 'Too many new accounts were requested from this network. Try again later.' }, { status: 429 });
+    }
 
     if (role === 'TEACHER' && (!process.env.TEACHER_INVITE_CODE || invitationCode !== process.env.TEACHER_INVITE_CODE)) {
       return NextResponse.json(
