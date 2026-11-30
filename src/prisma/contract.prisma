@@ -51,6 +51,10 @@ model LearnerProfile {
   teacherLinks  TeacherLearner[]
   parentLinks   ParentLearner[]
   consents      ConsentRecord[]
+  activityAttempts LearningActivityAttempt[]
+  learningSessions LearningSession[]
+  gamification     GamificationRecord?
+  mindBodySessions MindBodySession[]
 
   createdAt DateTime @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
@@ -126,4 +130,160 @@ model ConsentRecord {
   recordedBy User           @relation("ConsentRecordedBy", fields: [recordedByUserId], references: [id])
 
   @@index([learnerId, purpose])
+}
+
+model LearningActivityAttempt {
+  id              Uuid      @id @onCreate(uuid())
+  learnerId       Uuid
+  activityKey     String
+  activityVersion String    @default("1")
+  totalItems      Int
+  responseAttempts Int      @default(0)
+  correctMatches  Int       @default(0)
+  startedAt       DateTime  @default(now())
+  completedAt     DateTime?
+
+  learner LearnerProfile @relation(
+    fields: [learnerId],
+    references: [id]
+  )
+
+  createdAt DateTime @default(now())
+
+  @@index([learnerId, createdAt])
+  @@index([learnerId, activityKey])
+}
+
+model ActivityAssignment {
+  id          Uuid      @id @onCreate(uuid())
+  teacherId   Uuid
+  learnerId   Uuid
+  activityKey String
+  objective   String
+  dueAt       DateTime?
+  status      String    @default("ASSIGNED")
+  feedback    String?
+  createdAt   DateTime  @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+
+  @@index([teacherId, learnerId])
+  @@index([learnerId, status])
+}
+
+model TeacherObservation {
+  id         Uuid     @id @onCreate(uuid())
+  teacherId  Uuid
+  learnerId  Uuid
+  sessionId  Uuid?
+  body       String
+  visibility String   @default("TEACHER")
+  createdAt  DateTime @default(now()) @onCreate(now())
+
+  @@index([learnerId, createdAt])
+}
+
+model RagDocument {
+  id         Uuid     @id @onCreate(uuid())
+  title      String
+  source     String
+  version    String   @default("1")
+  category   String
+  objective  String
+  language   String   @default("en")
+  status     String   @default("APPROVED")
+  access     String   @default("PUBLIC")
+  content    String
+  createdAt  DateTime @default(now()) @onCreate(now())
+  updatedAt  temporal.UpdatedAt
+
+  @@index([status, category])
+}
+
+model RagChunk {
+  id          Uuid     @id @onCreate(uuid())
+  documentId  Uuid
+  pipeline    String
+  ordinal     Int
+  content     String
+  metadata    Jsonb
+  embedding   Jsonb?
+  createdAt   DateTime @default(now()) @onCreate(now())
+
+  @@index([pipeline, documentId])
+}
+
+model AiInsight {
+  id              Uuid     @id @onCreate(uuid())
+  learnerId       Uuid?
+  requestedByUserId Uuid
+  agent           String
+  pipeline        String
+  promptVersion   String
+  model           String
+  response        Jsonb
+  evidenceRefs    Jsonb
+  status          String   @default("DRAFT")
+  reviewedByUserId Uuid?
+  reviewedAt      DateTime?
+  createdAt       DateTime @default(now()) @onCreate(now())
+
+  @@index([learnerId, status, createdAt])
+}
+
+model LearningSession {
+  id              Uuid      @id @onCreate(uuid())
+  learnerId       Uuid
+  activityKey     String
+  category        String
+  startedAt       DateTime  @default(now())
+  completedAt     DateTime?
+  durationSeconds Int?
+  score           Float?
+  totalItems      Int       @default(0)
+  correctItems    Int       @default(0)
+  attempts        Int       @default(0)
+  assistanceLevel Int       @default(1)
+  completed       Boolean   @default(false)
+  starsEarned     Int       @default(0)
+  metadata        Jsonb?
+
+  learner LearnerProfile @relation(fields: [learnerId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([learnerId, createdAt])
+  @@index([learnerId, activityKey])
+  @@index([learnerId, category])
+}
+
+model GamificationRecord {
+  id                  Uuid    @id @onCreate(uuid())
+  learnerId           Uuid    @unique
+  totalStars          Int     @default(0)
+  activitiesCompleted Int     @default(0)
+  currentStreak       Int     @default(0)
+  longestStreak       Int     @default(0)
+  badges              Jsonb   @default(json`[]`)
+  unlockedCharacters  Jsonb   @default(json`[]`)
+  lastActivityAt      DateTime?
+
+  learner LearnerProfile @relation(fields: [learnerId], references: [id])
+
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model MindBodySession {
+  id              Uuid      @id @onCreate(uuid())
+  learnerId       Uuid
+  activityType    String
+  durationSeconds Int?
+  completedAt     DateTime?
+  notes           String?
+
+  learner LearnerProfile @relation(fields: [learnerId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([learnerId, createdAt])
 }

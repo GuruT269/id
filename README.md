@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SAMANVAYA — NCET Adaptive Learning Platform
 
-## Getting Started
+SAMANVAYA is an accessible learning platform with three role-specific experiences: learner, teacher and parent. It uses Next.js, PostgreSQL and the existing Prisma 8 contract workflow.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Copy `.env.example` to `.env` and configure `DATABASE_URL` and a random `AUTH_SECRET`.
+2. Apply the existing migration history, including the new additive migration:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```bash
+   npx prisma db migrate
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the application with `npm run dev` and open [http://localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Learners can register at `/learner/auth`. Parents can register at `/parent/login`. Teacher registration at `/teacher/login` requires `TEACHER_INVITE_CODE`; an administrator must provide that code. Teachers can link learner and parent accounts from the teacher dashboard. Parents only see teacher-approved progress for linked learners.
 
-## Learn More
+## RAG and AI configuration
 
-To learn more about Next.js, take a look at the following resources:
+The three retrieval paths are separate: approved learning content, authorized learner progress, and teacher/parent support. Teachers can index approved activity guidance from the AI assistant. Resource chunks and metadata are stored in PostgreSQL.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without AI provider credentials, retrieval uses local lexical ranking and returns grounded source excerpts. To enable semantic embeddings and generated answers, configure `AI_API_KEY`, `AI_BASE_URL`, `AI_EMBEDDING_MODEL` and `AI_CHAT_MODEL` in `.env`. Learner progress analysis stays a local evidence summary by default. To enable model analysis of learner activity records, set `AI_LEARNER_INSIGHTS_ENABLED=true`; a parent must also separately opt into that processing for the linked learner. Progress drafts are visible to teachers for review and appear to parents only after an assigned teacher approves them.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Learner activities and tracking
 
-## Deploy on Vercel
+The learner app includes ten measurable activities. Each records activity version, objective, responses, correctness, hints, assistance level, completion, duration and an explainable rule-based next step. Stored activity sessions drive learner, teacher and parent summaries. Response time is recorded for session context and is not used as a measure of ability.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Main routes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Learner: `/learner`, `/learner/activities`, `/learner/progress`, `/learner/rewards`
+- Teacher: `/teacher/dashboard`, `/teacher/learners`, `/teacher/assignments`, `/teacher/analytics`, `/teacher/ai-assistant`
+- Parent: `/parent/dashboard`, `/parent/learners`, `/parent/activities`, `/parent/progress`, `/parent/reports`
+
+Exports are authorization-checked CSV files. Browser printing can save dashboards as PDF.

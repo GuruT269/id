@@ -1,0 +1,1174 @@
+[
+  {
+    "id": "table.ActivityAssignment",
+    "label": "Create table \"ActivityAssignment\"",
+    "summary": "Creates table \"ActivityAssignment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ActivityAssignment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ActivityAssignment\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ActivityAssignment\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ActivityAssignment\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ActivityAssignment\"",
+        "sql": "CREATE TABLE \"public\".\"ActivityAssignment\" (\n  \"activityKey\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"dueAt\" timestamptz(3),\n  \"feedback\" text,\n  \"id\" uuid NOT NULL,\n  \"learnerId\" uuid NOT NULL,\n  \"objective\" text NOT NULL,\n  \"status\" text DEFAULT 'ASSIGNED' NOT NULL,\n  \"teacherId\" uuid NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ActivityAssignment\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ActivityAssignment\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ActivityAssignment\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.AiInsight",
+    "label": "Create table \"AiInsight\"",
+    "summary": "Creates table \"AiInsight\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "AiInsight"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"AiInsight\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AiInsight\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"AiInsight\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"AiInsight\"",
+        "sql": "CREATE TABLE \"public\".\"AiInsight\" (\n  \"agent\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"evidenceRefs\" jsonb NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"learnerId\" uuid,\n  \"model\" text NOT NULL,\n  \"pipeline\" text NOT NULL,\n  \"promptVersion\" text NOT NULL,\n  \"requestedByUserId\" uuid NOT NULL,\n  \"response\" jsonb NOT NULL,\n  \"reviewedAt\" timestamptz(3),\n  \"reviewedByUserId\" uuid,\n  \"status\" text DEFAULT 'DRAFT' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"AiInsight\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"AiInsight\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"AiInsight\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.GamificationRecord",
+    "label": "Create table \"GamificationRecord\"",
+    "summary": "Creates table \"GamificationRecord\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "GamificationRecord"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"GamificationRecord\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"GamificationRecord\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"GamificationRecord\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"GamificationRecord\"",
+        "sql": "CREATE TABLE \"public\".\"GamificationRecord\" (\n  \"activitiesCompleted\" int4 DEFAULT 0 NOT NULL,\n  \"badges\" jsonb DEFAULT '[]'::jsonb NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"currentStreak\" int4 DEFAULT 0 NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"lastActivityAt\" timestamptz(3),\n  \"learnerId\" uuid NOT NULL,\n  \"longestStreak\" int4 DEFAULT 0 NOT NULL,\n  \"totalStars\" int4 DEFAULT 0 NOT NULL,\n  \"unlockedCharacters\" jsonb DEFAULT '[]'::jsonb NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"GamificationRecord\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"GamificationRecord\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"GamificationRecord\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.LearningSession",
+    "label": "Create table \"LearningSession\"",
+    "summary": "Creates table \"LearningSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "LearningSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"LearningSession\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"LearningSession\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"LearningSession\"",
+        "sql": "CREATE TABLE \"public\".\"LearningSession\" (\n  \"activityKey\" text NOT NULL,\n  \"assistanceLevel\" int4 DEFAULT 1 NOT NULL,\n  \"attempts\" int4 DEFAULT 0 NOT NULL,\n  \"category\" text NOT NULL,\n  \"completed\" bool DEFAULT false NOT NULL,\n  \"completedAt\" timestamptz(3),\n  \"correctItems\" int4 DEFAULT 0 NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"durationSeconds\" int4,\n  \"id\" uuid NOT NULL,\n  \"learnerId\" uuid NOT NULL,\n  \"metadata\" jsonb,\n  \"score\" float8,\n  \"starsEarned\" int4 DEFAULT 0 NOT NULL,\n  \"startedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"totalItems\" int4 DEFAULT 0 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"LearningSession\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"LearningSession\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.MindBodySession",
+    "label": "Create table \"MindBodySession\"",
+    "summary": "Creates table \"MindBodySession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "MindBodySession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"MindBodySession\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MindBodySession\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"MindBodySession\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"MindBodySession\"",
+        "sql": "CREATE TABLE \"public\".\"MindBodySession\" (\n  \"activityType\" text NOT NULL,\n  \"completedAt\" timestamptz(3),\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"durationSeconds\" int4,\n  \"id\" uuid NOT NULL,\n  \"learnerId\" uuid NOT NULL,\n  \"notes\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"MindBodySession\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"MindBodySession\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"MindBodySession\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.RagChunk",
+    "label": "Create table \"RagChunk\"",
+    "summary": "Creates table \"RagChunk\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "RagChunk"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"RagChunk\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RagChunk\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"RagChunk\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"RagChunk\"",
+        "sql": "CREATE TABLE \"public\".\"RagChunk\" (\n  \"content\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"documentId\" uuid NOT NULL,\n  \"embedding\" jsonb,\n  \"id\" uuid NOT NULL,\n  \"metadata\" jsonb NOT NULL,\n  \"ordinal\" int4 NOT NULL,\n  \"pipeline\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"RagChunk\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"RagChunk\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"RagChunk\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.RagDocument",
+    "label": "Create table \"RagDocument\"",
+    "summary": "Creates table \"RagDocument\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "RagDocument"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"RagDocument\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RagDocument\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"RagDocument\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"RagDocument\"",
+        "sql": "CREATE TABLE \"public\".\"RagDocument\" (\n  \"access\" text DEFAULT 'PUBLIC' NOT NULL,\n  \"category\" text NOT NULL,\n  \"content\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"language\" text DEFAULT 'en' NOT NULL,\n  \"objective\" text NOT NULL,\n  \"source\" text NOT NULL,\n  \"status\" text DEFAULT 'APPROVED' NOT NULL,\n  \"title\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  \"version\" text DEFAULT '1' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"RagDocument\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"RagDocument\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"RagDocument\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.TeacherObservation",
+    "label": "Create table \"TeacherObservation\"",
+    "summary": "Creates table \"TeacherObservation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "TeacherObservation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"TeacherObservation\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"TeacherObservation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"TeacherObservation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"TeacherObservation\"",
+        "sql": "CREATE TABLE \"public\".\"TeacherObservation\" (\n  \"body\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"learnerId\" uuid NOT NULL,\n  \"sessionId\" uuid,\n  \"teacherId\" uuid NOT NULL,\n  \"visibility\" text DEFAULT 'TEACHER' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"TeacherObservation\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"TeacherObservation\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"TeacherObservation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.GamificationRecord.GamificationRecord_learnerId_key",
+    "label": "Add unique constraint on \"GamificationRecord\" (learnerId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "GamificationRecord_learnerId_key",
+        "table": "GamificationRecord"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"GamificationRecord_learnerId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "GamificationRecord_learnerId_key",
+          "public",
+          "\"public\".\"GamificationRecord\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"GamificationRecord_learnerId_key\" on \"GamificationRecord\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"GamificationRecord_learnerId_key\"",
+        "sql": "ALTER TABLE \"public\".\"GamificationRecord\" ADD CONSTRAINT \"GamificationRecord_learnerId_key\" UNIQUE (\"learnerId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"GamificationRecord_learnerId_key\" exists on (learnerId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "GamificationRecord_learnerId_key",
+          "public",
+          "\"public\".\"GamificationRecord\"",
+          "u",
+          "[\"learnerId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ActivityAssignment.ActivityAssignment_learnerId_status_idx_a3fcc523",
+    "label": "Create index \"ActivityAssignment_learnerId_status_idx_a3fcc523\" on \"ActivityAssignment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ActivityAssignment_learnerId_status_idx_a3fcc523",
+        "table": "ActivityAssignment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ActivityAssignment_learnerId_status_idx_a3fcc523\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ActivityAssignment_learnerId_status_idx_a3fcc523\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ActivityAssignment_learnerId_status_idx_a3fcc523\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ActivityAssignment_learnerId_status_idx_a3fcc523\"",
+        "sql": "CREATE INDEX \"ActivityAssignment_learnerId_status_idx_a3fcc523\" ON \"public\".\"ActivityAssignment\" (\"learnerId\", \"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ActivityAssignment_learnerId_status_idx_a3fcc523\" exists on \"ActivityAssignment\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ActivityAssignment_learnerId_status_idx_a3fcc523\"",
+          "i",
+          "I",
+          "\"public\".\"ActivityAssignment\"",
+          "btree",
+          "[\"learnerId\",\"status\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ActivityAssignment.ActivityAssignment_teacherId_learnerId_idx_9e8de1d5",
+    "label": "Create index \"ActivityAssignment_teacherId_learnerId_idx_9e8de1d5\" on \"ActivityAssignment\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ActivityAssignment_teacherId_learnerId_idx_9e8de1d5",
+        "table": "ActivityAssignment"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ActivityAssignment_teacherId_learnerId_idx_9e8de1d5\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ActivityAssignment_teacherId_learnerId_idx_9e8de1d5\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ActivityAssignment_teacherId_learnerId_idx_9e8de1d5\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ActivityAssignment_teacherId_learnerId_idx_9e8de1d5\"",
+        "sql": "CREATE INDEX \"ActivityAssignment_teacherId_learnerId_idx_9e8de1d5\" ON \"public\".\"ActivityAssignment\" (\"teacherId\", \"learnerId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ActivityAssignment_teacherId_learnerId_idx_9e8de1d5\" exists on \"ActivityAssignment\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ActivityAssignment_teacherId_learnerId_idx_9e8de1d5\"",
+          "i",
+          "I",
+          "\"public\".\"ActivityAssignment\"",
+          "btree",
+          "[\"teacherId\",\"learnerId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AiInsight.AiInsight_learnerId_status_createdAt_idx_acf5d9cc",
+    "label": "Create index \"AiInsight_learnerId_status_createdAt_idx_acf5d9cc\" on \"AiInsight\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AiInsight_learnerId_status_createdAt_idx_acf5d9cc",
+        "table": "AiInsight"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AiInsight_learnerId_status_createdAt_idx_acf5d9cc\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AiInsight_learnerId_status_createdAt_idx_acf5d9cc\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"AiInsight_learnerId_status_createdAt_idx_acf5d9cc\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AiInsight_learnerId_status_createdAt_idx_acf5d9cc\"",
+        "sql": "CREATE INDEX \"AiInsight_learnerId_status_createdAt_idx_acf5d9cc\" ON \"public\".\"AiInsight\" (\"learnerId\", \"status\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AiInsight_learnerId_status_createdAt_idx_acf5d9cc\" exists on \"AiInsight\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"AiInsight_learnerId_status_createdAt_idx_acf5d9cc\"",
+          "i",
+          "I",
+          "\"public\".\"AiInsight\"",
+          "btree",
+          "[\"learnerId\",\"status\",\"createdAt\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.LearningSession.LearningSession_learnerId_activityKey_idx_80aad806",
+    "label": "Create index \"LearningSession_learnerId_activityKey_idx_80aad806\" on \"LearningSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "LearningSession_learnerId_activityKey_idx_80aad806",
+        "table": "LearningSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"LearningSession_learnerId_activityKey_idx_80aad806\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession_learnerId_activityKey_idx_80aad806\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"LearningSession_learnerId_activityKey_idx_80aad806\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"LearningSession_learnerId_activityKey_idx_80aad806\"",
+        "sql": "CREATE INDEX \"LearningSession_learnerId_activityKey_idx_80aad806\" ON \"public\".\"LearningSession\" (\"learnerId\", \"activityKey\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"LearningSession_learnerId_activityKey_idx_80aad806\" exists on \"LearningSession\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession_learnerId_activityKey_idx_80aad806\"",
+          "i",
+          "I",
+          "\"public\".\"LearningSession\"",
+          "btree",
+          "[\"learnerId\",\"activityKey\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.LearningSession.LearningSession_learnerId_category_idx_486190fe",
+    "label": "Create index \"LearningSession_learnerId_category_idx_486190fe\" on \"LearningSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "LearningSession_learnerId_category_idx_486190fe",
+        "table": "LearningSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"LearningSession_learnerId_category_idx_486190fe\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession_learnerId_category_idx_486190fe\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"LearningSession_learnerId_category_idx_486190fe\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"LearningSession_learnerId_category_idx_486190fe\"",
+        "sql": "CREATE INDEX \"LearningSession_learnerId_category_idx_486190fe\" ON \"public\".\"LearningSession\" (\"learnerId\", \"category\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"LearningSession_learnerId_category_idx_486190fe\" exists on \"LearningSession\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession_learnerId_category_idx_486190fe\"",
+          "i",
+          "I",
+          "\"public\".\"LearningSession\"",
+          "btree",
+          "[\"learnerId\",\"category\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.LearningSession.LearningSession_learnerId_createdAt_idx_92a03286",
+    "label": "Create index \"LearningSession_learnerId_createdAt_idx_92a03286\" on \"LearningSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "LearningSession_learnerId_createdAt_idx_92a03286",
+        "table": "LearningSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"LearningSession_learnerId_createdAt_idx_92a03286\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession_learnerId_createdAt_idx_92a03286\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"LearningSession_learnerId_createdAt_idx_92a03286\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"LearningSession_learnerId_createdAt_idx_92a03286\"",
+        "sql": "CREATE INDEX \"LearningSession_learnerId_createdAt_idx_92a03286\" ON \"public\".\"LearningSession\" (\"learnerId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"LearningSession_learnerId_createdAt_idx_92a03286\" exists on \"LearningSession\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession_learnerId_createdAt_idx_92a03286\"",
+          "i",
+          "I",
+          "\"public\".\"LearningSession\"",
+          "btree",
+          "[\"learnerId\",\"createdAt\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.LearningSession.LearningSession_learnerId_idx_a2f7d5dc",
+    "label": "Create index \"LearningSession_learnerId_idx_a2f7d5dc\" on \"LearningSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "LearningSession_learnerId_idx_a2f7d5dc",
+        "table": "LearningSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"LearningSession_learnerId_idx_a2f7d5dc\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession_learnerId_idx_a2f7d5dc\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"LearningSession_learnerId_idx_a2f7d5dc\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"LearningSession_learnerId_idx_a2f7d5dc\"",
+        "sql": "CREATE INDEX \"LearningSession_learnerId_idx_a2f7d5dc\" ON \"public\".\"LearningSession\" (\"learnerId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"LearningSession_learnerId_idx_a2f7d5dc\" exists on \"LearningSession\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"LearningSession_learnerId_idx_a2f7d5dc\"",
+          "i",
+          "I",
+          "\"public\".\"LearningSession\"",
+          "btree",
+          "[\"learnerId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.MindBodySession.MindBodySession_learnerId_createdAt_idx_92a03286",
+    "label": "Create index \"MindBodySession_learnerId_createdAt_idx_92a03286\" on \"MindBodySession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "MindBodySession_learnerId_createdAt_idx_92a03286",
+        "table": "MindBodySession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"MindBodySession_learnerId_createdAt_idx_92a03286\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MindBodySession_learnerId_createdAt_idx_92a03286\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"MindBodySession_learnerId_createdAt_idx_92a03286\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"MindBodySession_learnerId_createdAt_idx_92a03286\"",
+        "sql": "CREATE INDEX \"MindBodySession_learnerId_createdAt_idx_92a03286\" ON \"public\".\"MindBodySession\" (\"learnerId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"MindBodySession_learnerId_createdAt_idx_92a03286\" exists on \"MindBodySession\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"MindBodySession_learnerId_createdAt_idx_92a03286\"",
+          "i",
+          "I",
+          "\"public\".\"MindBodySession\"",
+          "btree",
+          "[\"learnerId\",\"createdAt\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.MindBodySession.MindBodySession_learnerId_idx_a2f7d5dc",
+    "label": "Create index \"MindBodySession_learnerId_idx_a2f7d5dc\" on \"MindBodySession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "MindBodySession_learnerId_idx_a2f7d5dc",
+        "table": "MindBodySession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"MindBodySession_learnerId_idx_a2f7d5dc\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MindBodySession_learnerId_idx_a2f7d5dc\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"MindBodySession_learnerId_idx_a2f7d5dc\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"MindBodySession_learnerId_idx_a2f7d5dc\"",
+        "sql": "CREATE INDEX \"MindBodySession_learnerId_idx_a2f7d5dc\" ON \"public\".\"MindBodySession\" (\"learnerId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"MindBodySession_learnerId_idx_a2f7d5dc\" exists on \"MindBodySession\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"MindBodySession_learnerId_idx_a2f7d5dc\"",
+          "i",
+          "I",
+          "\"public\".\"MindBodySession\"",
+          "btree",
+          "[\"learnerId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.RagChunk.RagChunk_pipeline_documentId_idx_6cc5f448",
+    "label": "Create index \"RagChunk_pipeline_documentId_idx_6cc5f448\" on \"RagChunk\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "RagChunk_pipeline_documentId_idx_6cc5f448",
+        "table": "RagChunk"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"RagChunk_pipeline_documentId_idx_6cc5f448\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RagChunk_pipeline_documentId_idx_6cc5f448\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"RagChunk_pipeline_documentId_idx_6cc5f448\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"RagChunk_pipeline_documentId_idx_6cc5f448\"",
+        "sql": "CREATE INDEX \"RagChunk_pipeline_documentId_idx_6cc5f448\" ON \"public\".\"RagChunk\" (\"pipeline\", \"documentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"RagChunk_pipeline_documentId_idx_6cc5f448\" exists on \"RagChunk\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"RagChunk_pipeline_documentId_idx_6cc5f448\"",
+          "i",
+          "I",
+          "\"public\".\"RagChunk\"",
+          "btree",
+          "[\"pipeline\",\"documentId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.RagDocument.RagDocument_status_category_idx_91e0c3fb",
+    "label": "Create index \"RagDocument_status_category_idx_91e0c3fb\" on \"RagDocument\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "RagDocument_status_category_idx_91e0c3fb",
+        "table": "RagDocument"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"RagDocument_status_category_idx_91e0c3fb\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RagDocument_status_category_idx_91e0c3fb\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"RagDocument_status_category_idx_91e0c3fb\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"RagDocument_status_category_idx_91e0c3fb\"",
+        "sql": "CREATE INDEX \"RagDocument_status_category_idx_91e0c3fb\" ON \"public\".\"RagDocument\" (\"status\", \"category\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"RagDocument_status_category_idx_91e0c3fb\" exists on \"RagDocument\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"RagDocument_status_category_idx_91e0c3fb\"",
+          "i",
+          "I",
+          "\"public\".\"RagDocument\"",
+          "btree",
+          "[\"status\",\"category\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.TeacherObservation.TeacherObservation_learnerId_createdAt_idx_92a03286",
+    "label": "Create index \"TeacherObservation_learnerId_createdAt_idx_92a03286\" on \"TeacherObservation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "TeacherObservation_learnerId_createdAt_idx_92a03286",
+        "table": "TeacherObservation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"TeacherObservation_learnerId_createdAt_idx_92a03286\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"TeacherObservation_learnerId_createdAt_idx_92a03286\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"TeacherObservation_learnerId_createdAt_idx_92a03286\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"TeacherObservation_learnerId_createdAt_idx_92a03286\"",
+        "sql": "CREATE INDEX \"TeacherObservation_learnerId_createdAt_idx_92a03286\" ON \"public\".\"TeacherObservation\" (\"learnerId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"TeacherObservation_learnerId_createdAt_idx_92a03286\" exists on \"TeacherObservation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"TeacherObservation_learnerId_createdAt_idx_92a03286\"",
+          "i",
+          "I",
+          "\"public\".\"TeacherObservation\"",
+          "btree",
+          "[\"learnerId\",\"createdAt\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.GamificationRecord.GamificationRecord_learnerId_fkey",
+    "label": "Add foreign key \"GamificationRecord_learnerId_fkey\" on \"GamificationRecord\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "GamificationRecord_learnerId_fkey",
+        "table": "GamificationRecord"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"GamificationRecord_learnerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "GamificationRecord_learnerId_fkey",
+          "public",
+          "\"public\".\"GamificationRecord\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"GamificationRecord_learnerId_fkey\" on \"GamificationRecord\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"GamificationRecord_learnerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"GamificationRecord\"\nADD CONSTRAINT \"GamificationRecord_learnerId_fkey\"\nFOREIGN KEY (\"learnerId\")\nREFERENCES \"public\".\"LearnerProfile\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"GamificationRecord_learnerId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "GamificationRecord_learnerId_fkey",
+          "public",
+          "\"public\".\"GamificationRecord\"",
+          "f",
+          "[\"learnerId\"]",
+          "\"public\".\"LearnerProfile\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.LearningSession.LearningSession_learnerId_fkey",
+    "label": "Add foreign key \"LearningSession_learnerId_fkey\" on \"LearningSession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "LearningSession_learnerId_fkey",
+        "table": "LearningSession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"LearningSession_learnerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "LearningSession_learnerId_fkey",
+          "public",
+          "\"public\".\"LearningSession\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"LearningSession_learnerId_fkey\" on \"LearningSession\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"LearningSession_learnerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"LearningSession\"\nADD CONSTRAINT \"LearningSession_learnerId_fkey\"\nFOREIGN KEY (\"learnerId\")\nREFERENCES \"public\".\"LearnerProfile\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"LearningSession_learnerId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "LearningSession_learnerId_fkey",
+          "public",
+          "\"public\".\"LearningSession\"",
+          "f",
+          "[\"learnerId\"]",
+          "\"public\".\"LearnerProfile\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.MindBodySession.MindBodySession_learnerId_fkey",
+    "label": "Add foreign key \"MindBodySession_learnerId_fkey\" on \"MindBodySession\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "MindBodySession_learnerId_fkey",
+        "table": "MindBodySession"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"MindBodySession_learnerId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "MindBodySession_learnerId_fkey",
+          "public",
+          "\"public\".\"MindBodySession\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"MindBodySession_learnerId_fkey\" on \"MindBodySession\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"MindBodySession_learnerId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"MindBodySession\"\nADD CONSTRAINT \"MindBodySession_learnerId_fkey\"\nFOREIGN KEY (\"learnerId\")\nREFERENCES \"public\".\"LearnerProfile\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"MindBodySession_learnerId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "MindBodySession_learnerId_fkey",
+          "public",
+          "\"public\".\"MindBodySession\"",
+          "f",
+          "[\"learnerId\"]",
+          "\"public\".\"LearnerProfile\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]
