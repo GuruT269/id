@@ -36,7 +36,7 @@ function tokenize(value: string) {
   return value.toLowerCase().normalize('NFKD').match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
-function lexicalScore(query: string, text: string) {
+export function lexicalScore(query: string, text: string) {
   const terms = new Set(tokenize(query).filter((word) => word.length > 2));
   if (!terms.size) return 0;
   const words = tokenize(text);
@@ -82,7 +82,7 @@ export async function embedQuery(query: string) {
   return vectors?.[0] ?? null;
 }
 
-function cosine(a: number[], b: number[]) {
+export function cosine(a: number[], b: number[]) {
   if (a.length !== b.length || a.length === 0) return 0;
   let dot = 0, aa = 0, bb = 0;
   for (let i = 0; i < a.length; i++) { dot += a[i] * b[i]; aa += a[i] * a[i]; bb += b[i] * b[i]; }
@@ -137,12 +137,14 @@ async function retrieveFromPipeline(query: string, pipeline: 'LEARNING_CONTENT' 
   const queryVector = await embedQuery(query).catch(() => null);
   const scored = chunksRows.map((row) => {
     const metadata = (typeof row.metadata === 'string' ? JSON.parse(row.metadata) : row.metadata) as Record<string, unknown>;
+    if (metadata.status && metadata.status !== 'APPROVED') return null;
     const vector = typeof row.embedding === 'string' ? JSON.parse(row.embedding) as number[] : row.embedding as number[] | null;
     const content = String(row.content);
     const semantic = queryVector && vector ? cosine(queryVector, vector) : 0;
     const lexical = lexicalScore(query, `${metadata.title ?? ''} ${content}`);
-    return { id: String(row.id), title: String(metadata.title ?? 'Learning resource'), source: String(metadata.source ?? 'Approved resource'), content, metadata, score: queryVector && vector ? semantic * 0.75 + lexical * 0.25 : lexical };
-  });
+    const titleBoost = lexicalScore(query, String(metadata.title ?? '')) > 0 ? 0.05 : 0;
+    return { id: String(row.id), title: String(metadata.title ?? 'Learning resource'), source: String(metadata.source ?? 'Approved resource'), content, metadata, score: (queryVector && vector ? semantic * 0.75 + lexical * 0.25 : lexical) + titleBoost };
+  }).filter((source): source is NonNullable<typeof source> => source !== null);
   return scored.filter((source) => source.score > 0).sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
@@ -192,6 +194,34 @@ export async function generateGroundedAnswer(question: string, context: RagSourc
   const answer = payload.choices?.[0]?.message?.content?.trim();
   if (!answer) throw new Error('AI provider returned an empty answer.');
   return { answer, model: payload.model || process.env.AI_CHAT_MODEL || 'configured-model', provider: 'configured' };
+}
+
+export async function indexUploadedDocument(input: {
+  title: string; source: string; category: string; objective: string; content: string;
+  pipeline: 'LEARNING_CONTENT' | 'SUPPORT'; audience: 'TEACHER' | 'PARENT' | 'BOTH'; version: string; publish: boolean;
+}) {
+  const documentId = randomUUID();
+  const status = input.publish ? 'APPROVED' : 'DRAFT';
+  const textChunks = chunks(input.content);
+  const vectors = await providerEmbeddings(textChunks);
+  await db.transaction(async (tx) => {
+    await tx.execute(tx.sql.public.RagDocument.insert([{
+      id: documentId, title: input.title, source: input.source, version: input.version,
+      category: input.category, objective: input.objective, language: 'en',
+      status, access: input.audience === 'BOTH' ? 'PUBLIC' : input.audience, content: input.content,
+    }]).build());
+    for (let ordinal = 0; ordinal < textChunks.length; ordinal++) {
+      const metadata = JSON.stringify({
+        title: input.title, source: input.source, category: input.category, objective: input.objective,
+        language: 'en', status, access: input.audience, audience: input.audience, version: input.version,
+      });
+      await tx.execute(tx.sql.public.RagChunk.insert([{
+        id: randomUUID(), documentId, pipeline: input.pipeline, ordinal,
+        content: textChunks[ordinal], metadata, embedding: vectors ? JSON.stringify(vectors[ordinal]) : null,
+      }]).build());
+    }
+  });
+  return { id: documentId, status, chunks: textChunks.length };
 }
 
 export async function storeInsight(input: {

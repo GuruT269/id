@@ -1,34 +1,69 @@
-# SAMANVAYA — NCET Adaptive Learning Platform
+# SAMANVAYA — NCET learning orbit
 
-SAMANVAYA is an accessible learning platform with three role-specific experiences: learner, teacher and parent. It uses Next.js, PostgreSQL and the existing Prisma 8 contract workflow.
+SAMANVAYA is the Nagarjuna College of Engineering and Technology learning platform for learners, teachers, and parents. It is a Next.js app on PostgreSQL with the Prisma 8 contract in `src/prisma/contract.prisma`.
 
-## Local setup
+The learner orbit, teacher studio, and family studio are separate interfaces on one database, one identity model, and one learning record.
 
-1. Copy `.env.example` to `.env` and configure `DATABASE_URL` and a random `AUTH_SECRET`.
-2. Apply the existing migration history, including the new additive migration:
+## Install
 
-   ```bash
-   npx prisma db migrate
-   ```
+```bash
+npm ci
+cp .env.example .env
+```
 
-3. Run the application with `npm run dev` and open [http://localhost:3000](http://localhost:3000).
+Set `DATABASE_URL`, a long random `AUTH_SECRET`, and `TEACHER_INVITE_CODE`. Leave `AI_API_KEY` empty until a provider is available. Live model calls stay off, and the rest of the app keeps working.
 
-Learners can register at `/learner/auth`. Parents can register at `/parent/login`. Teacher registration at `/teacher/login` requires `TEACHER_INVITE_CODE`; an administrator must provide that code. Teachers can link learner and parent accounts from the teacher dashboard. Parents only see teacher-approved progress for linked learners.
+## Database
 
-## RAG and AI configuration
+Apply the existing history, including the additive platform migration. Do not reset the database.
 
-The three retrieval paths are separate: approved learning content, authorized learner progress, and teacher/parent support. Teachers can index approved activity guidance from the AI assistant. Resource chunks and metadata are stored in PostgreSQL.
+```bash
+npx prisma db migrate --db "$DATABASE_URL"
+```
 
-Without AI provider credentials, retrieval uses local lexical ranking and returns grounded source excerpts. To enable semantic embeddings and generated answers, configure `AI_API_KEY`, `AI_BASE_URL`, `AI_EMBEDDING_MODEL` and `AI_CHAT_MODEL` in `.env`. Learner progress analysis stays a local evidence summary by default. To enable model analysis of learner activity records, set `AI_LEARNER_INSIGHTS_ENABLED=true`; a parent must also separately opt into that processing for the linked learner. Progress drafts are visible to teachers for review and appear to parents only after an assigned teacher approves them.
+Optional local demo accounts (password comes from `DEMO_PASSWORD`, at least 12 characters):
 
-## Learner activities and tracking
+```bash
+npm run seed
+```
 
-The learner app includes ten measurable activities. Each records activity version, objective, responses, correctness, hints, assistance level, completion, duration and an explainable rule-based next step. Stored activity sessions drive learner, teacher and parent summaries. Response time is recorded for session context and is not used as a measure of ability.
+## Develop
 
-## Main routes
+```bash
+npm run dev
+```
 
-- Learner: `/learner`, `/learner/activities`, `/learner/progress`, `/learner/rewards`
-- Teacher: `/teacher/dashboard`, `/teacher/learners`, `/teacher/assignments`, `/teacher/analytics`, `/teacher/ai-assistant`
-- Parent: `/parent/dashboard`, `/parent/learners`, `/parent/activities`, `/parent/progress`, `/parent/reports`
+Open [http://localhost:3000](http://localhost:3000).
 
-Exports are authorization-checked CSV files. Browser printing can save dashboards as PDF.
+- Learner: `/learner/auth`
+- Teacher: `/teacher/login`
+- Parent: `/parent/login`
+
+## Production
+
+```bash
+npm run build
+npm start
+```
+
+Set `NODE_ENV=production` so the session cookie is marked Secure. Put PostgreSQL 15+ behind `DATABASE_URL`. Run `npx prisma db migrate` before starting the server.
+
+## Test
+
+```bash
+npm test
+npm run lint
+npm run typecheck
+```
+
+Unit tests cover activity specs, recommendations, consent revocation, wellbeing safety, retrieval checks, rate limiting, and the PDF header. They do not need a database or an AI key.
+
+## AI and retrieval
+
+Without `AI_API_KEY`, recommendations and answers are local drafts from saved records and approved text. Learner-data model calls also need `AI_LEARNER_INSIGHTS_ENABLED=true` and a parent consent record for `ai_progress_analysis`.
+
+Embeddings are stored as JSON in PostgreSQL. pgvector is available as an optional extension and is not enabled in this migration.
+
+## Design
+
+See `docs/DESIGN_SYSTEM.md`. Progress against the full product spec is in `docs/IMPLEMENTATION_STATUS.md`.

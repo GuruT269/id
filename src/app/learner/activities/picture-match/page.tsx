@@ -1,8 +1,7 @@
-import { ActivityRunner } from '@/components/activity-runner';
-import { getActivity } from '@/lib/activities';
+import { ActivityStage } from '@/components/orbit/activity-stage';
 
-export default function PictureMatchActivity() {
-  const activity = getActivity('picture-match');
-  if (!activity) return null;
-  return <ActivityRunner activity={activity} />;
+export const instant = false;
+
+export default function PictureMatchPage() {
+  return <ActivityStage activityKey="picture-match" />;
 }

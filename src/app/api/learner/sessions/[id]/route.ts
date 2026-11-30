@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/prisma/db';
 import { requireLearner } from '@/lib/require-learner';
+import { writeSync } from '@/lib/server/records';
 import { z } from 'zod';
 
 const updateSchema = z.object({
@@ -63,6 +64,7 @@ export async function PUT(
         }
       }
 
+      if (body.completed) await writeSync({ learnerId: auth.learnerId, kind: 'activity.completed', payload: { sessionId: id, activityKey: found[0].activityKey } });
       return NextResponse.json({ success: true, message: 'Session updated.' });
     } finally {
       // Keep the process-wide client open for subsequent requests.

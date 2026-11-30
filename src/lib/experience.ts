@@ -5,7 +5,10 @@ export type LearnerPreferences = {
   soundEnabled: boolean;
   reducedMotion: boolean;
   highContrast: boolean;
+  sensoryFriendly: boolean;
   textSize: 'standard' | 'large' | 'largest';
+  language: 'en' | 'kn';
+  theme: 'orbit' | 'daylight';
   favoriteCharacter: string;
   environment: string;
 };
@@ -14,9 +17,12 @@ export const defaultPreferences: LearnerPreferences = {
   soundEnabled: true,
   reducedMotion: false,
   highContrast: false,
+  sensoryFriendly: false,
   textSize: 'standard',
-  favoriteCharacter: 'none',
-  environment: 'discovery-garden',
+  language: 'en',
+  theme: 'orbit',
+  favoriteCharacter: 'luma',
+  environment: 'orbit',
 };
 
 export const experienceProfiles: Record<AgeBand, {
@@ -75,7 +81,10 @@ export function resolvePreferences(config: unknown): LearnerPreferences {
     soundEnabled: typeof nested.soundEnabled === 'boolean' ? nested.soundEnabled : defaultPreferences.soundEnabled,
     reducedMotion: typeof nested.reducedMotion === 'boolean' ? nested.reducedMotion : defaultPreferences.reducedMotion,
     highContrast: typeof nested.highContrast === 'boolean' ? nested.highContrast : defaultPreferences.highContrast,
+    sensoryFriendly: nested.sensoryFriendly === true,
     textSize: nested.textSize === 'large' || nested.textSize === 'largest' ? nested.textSize : 'standard',
+    language: nested.language === 'kn' ? 'kn' : 'en',
+    theme: nested.theme === 'daylight' ? 'daylight' : 'orbit',
     favoriteCharacter: typeof nested.favoriteCharacter === 'string' ? nested.favoriteCharacter : defaultPreferences.favoriteCharacter,
     environment: typeof nested.environment === 'string' ? nested.environment : defaultPreferences.environment,
   };

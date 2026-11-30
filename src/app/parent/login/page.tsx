@@ -1,2 +1,5 @@
-import { RoleLogin } from '@/components/role-login';
-export default function ParentLogin() { return <RoleLogin role="PARENT" />; }
+import { AuthPortal } from '@/components/studio/auth-portal';
+
+export default function ParentLoginPage() {
+  return <AuthPortal role="PARENT" />;
+}
